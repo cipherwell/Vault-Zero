@@ -91,11 +91,11 @@ def build(lang: str, target: Path) -> None:
                 ("Notas","Texto libre cifrado"),("Identidades","IDs, pasaportes, documentos")],
       "s3_eyebrow": "Security, simply" if not es else "Seguridad, en simple",
       "s3_h": "Sealed on your phone." if not es else "Sellado en tu teléfono.",
-      "s3_items": ["Master Password → Argon2id key (64 MiB, deliberately slow)",
+      "s3_items": ["Master Password → Argon2id key (128 MiB, deliberately slow)",
                    "AES-256-GCM with a unique IV per record",
                    "Tampering is detected, not ignored",
                    "The password itself is never stored"] if not es else
-                  ["Contraseña maestra → clave Argon2id (64 MiB, lenta a propósito)",
+                  ["Contraseña maestra → clave Argon2id (128 MiB, lenta a propósito)",
                    "AES-256-GCM con IV único por registro",
                    "La alteración se detecta, no se ignora",
                    "La contraseña nunca se guarda"],

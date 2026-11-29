@@ -227,7 +227,7 @@ You do not need to understand the maths to use VaultZero, but here is the honest
 ### One password, one key, no storage
 
 - Your **Master Password** is turned into a strong encryption key on the phone using **Argon2id**, a
-  deliberately slow function (64 MiB of memory, 3 passes). A random **salt** makes precomputed attacks
+  deliberately slow function (128 MiB of memory, 3 passes). A random **salt** makes precomputed attacks
   useless.
 - The password itself is **never stored**. The app keeps only a one-way verifier that can check a
   password but cannot reveal it.

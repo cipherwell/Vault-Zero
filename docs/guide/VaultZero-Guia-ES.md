@@ -234,7 +234,7 @@ sencilla.
 ### Una contraseña, una clave, nada guardado
 
 - Tu **contraseña maestra** se convierte en una clave de cifrado en el teléfono usando **Argon2id**,
-  una función deliberadamente lenta (64 MiB de memoria, 3 pasadas). Una **sal** aleatoria hace inútiles
+  una función deliberadamente lenta (128 MiB de memoria, 3 pasadas). Una **sal** aleatoria hace inútiles
   los ataques con tablas precalculadas.
 - La contraseña **nunca se guarda**. La app solo conserva un verificador de un solo sentido que puede
   comprobarla, pero no revelarla.

@@ -13,7 +13,7 @@ actually does; source of truth is `app/src/main/java/com/example/crypto/` and
 | GCM tag | 128 bits |
 | Vault master key (VMK) | 32 random bytes (`SecureRandom`) |
 | Password / recovery KDF | **Argon2id** (RFC 9106, version 1.3) |
-| Argon2id parameters (current) | memory 65,536 KiB (64 MiB), time cost 3, lanes 1, 32-byte tag |
+| Argon2id parameters (current) | memory 131,072 KiB (128 MiB), time cost 3, lanes 1, 32-byte tag |
 | Argon2id accepted range (stored/imported) | memory 8,192–131,072 KiB, time 1–10, lanes 1–4 |
 | Legacy KDF (accepted, migrated on unlock) | PBKDF2-HMAC-SHA256, 600,000 iterations |
 | PBKDF2 accepted range | 10,000–2,000,000 iterations |
@@ -29,8 +29,8 @@ actually does; source of truth is `app/src/main/java/com/example/crypto/` and
 
 ```mermaid
 flowchart TD
-  PW["Master password"] -->|Argon2id<br/>salt, 64 MiB, t=3| PKEK["Password KEK"]
-  RP["12-word recovery phrase"] -->|Argon2id<br/>recovery salt, 64 MiB, t=3| RKEK["Recovery KEK"]
+  PW["Master password"] -->|Argon2id<br/>salt, 128 MiB, t=3| PKEK["Password KEK"]
+  RP["12-word recovery phrase"] -->|Argon2id<br/>recovery salt, 128 MiB, t=3| RKEK["Recovery KEK"]
   PKEK -->|AES-GCM wrap| VMK["Vault Master Key (32 bytes)"]
   RKEK -->|AES-GCM wrap| VMK
   VMK -->|AES-256-GCM + AAD| REC["Records"]
@@ -54,19 +54,23 @@ records and recovery envelope are untouched.
 6. Atomically persist: password verifier, password salt, recovery salt, wrapped VMKs, encrypted
    recovery phrase, recovery verifier, fingerprint, iterations.
 
-## Measured unlock cost
+## Measured unlock cost (64 MiB baseline, pre-1.8.0)
 
-Same password, same build, measured end-to-end (KDF only, from the device test harness):
+Same password, same build, measured end-to-end (KDF only, from the device test harness). These
+numbers were taken at **64 MiB**, before v1.8.0 doubled memory; expect roughly **2× longer** at
+128 MiB (about 2.3 s warm on the Pixel, ~4–5 s for the one-time migration that re-wraps both
+envelopes).
 
-| Device / runtime | Argon2id 64 MiB, t=3 | PBKDF2-SHA256 600k (previous) |
+| Device / runtime | Argon2id 64 MiB, t=3 (pre-1.8.0) | PBKDF2-SHA256 600k (previous) |
 | --- | ---: | ---: |
 | Pixel 9 Pro XL, Android 17 (Tensor G4) — warm | **1.17–1.18 s** | 2.25–2.31 s |
 | Pixel 9 Pro XL, Android 17 — first call (cold) | 1.46 s | — |
 | API 34 x86_64 emulator (ART, host CPU) | 0.68–0.83 s | 2.81–3.06 s |
 
-Argon2id is stronger than the PBKDF2 work factor it replaces **and** roughly 2x faster on a flagship
-phone. On older/low-end hardware expect several seconds for the first unlock of a session; biometric
-unlock avoids the KDF entirely. The migration is one-time per vault, not per unlock cost change.
+Argon2id is stronger than the PBKDF2 work factor it replaces and was roughly 2× faster on a flagship
+at 64 MiB; v1.8.0 trades some of that speed back for twice the memory hardness. Expect a few seconds
+for the first unlock of a session on older hardware; biometric unlock avoids the KDF entirely. The
+KDF-spec migration is one-time per vault, not a recurring cost.
 
 ## Record encryption
 
@@ -95,7 +99,7 @@ next save.
   3.2-era backup), both envelopes are re-wrapped with fresh salts under the current spec. The VMK
   is never re-keyed, so every encrypted record stays valid; the rewrite is one atomic preference
   commit and is skipped entirely when the encrypted recovery phrase cannot be read.
-- Legacy 100k-iteration vaults use the same migration path: PBKDF2 600k → Argon2id 64 MiB/t=3,
+- Legacy 100k-iteration vaults use the same migration path: PBKDF2 600k → Argon2id 128 MiB/t=3,
   with the PBKDF2 work factor only ever a transient state.
 - Recovery uses the normalized 12-word phrase, validates either its BIP-39 checksum or the legacy
   v1.x checksum, derives the recovery KEK and unwraps the same VMK. The phrase can be used to set

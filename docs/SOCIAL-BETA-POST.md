@@ -37,7 +37,7 @@ Guardrails baked into these drafts (keep them if you edit):
 > VaultZero was built around one constraint: the vault should never need a network. The APK has no
 > `INTERNET` permission at all. No account, no sync, no analytics, no crash reporting.
 >
-> What's inside: Argon2id (RFC 9106, 64 MiB, t=3) password/recovery envelopes with transparent
+> What's inside: Argon2id (RFC 9106, 128 MiB, t=3) password/recovery envelopes with transparent
 > PBKDF2 migration, AES-256-GCM per record bound to id+type via AAD, BIP-39 128-bit recovery kits,
 > hardware-backed biometrics, verified and duplicate-safe encrypted backups (SAF only), screenshot
 > protection, an English/Español UI that switches instantly, reproducible release builds and 128

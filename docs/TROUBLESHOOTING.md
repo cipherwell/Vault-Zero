@@ -113,7 +113,7 @@ version trail with logs that contain no secrets.
 ## Performance
 
 **Import/export takes a few seconds**
-KDF (Argon2id, 64 MiB, or legacy PBKDF2) and decrypt/verify run off the UI thread by design; the UI shows progress and
+KDF (Argon2id, 128 MiB, or legacy PBKDF2) and decrypt/verify run off the UI thread by design; the UI shows progress and
 disables duplicate actions while working. Large vaults take longer.
 
 **App start feels slow after unlock**

@@ -33,7 +33,7 @@ Everything is encrypted on the device with a random 256-bit vault key, wrapped b
 password and a 12-word recovery phrase. Backups are encrypted files written through Android's
 system file picker — there is no account, cloud sync, analytics or remote service.
 
-> **Status:** **v1.7.23** (`versionCode 32`, package `com.cipherwell.vaultzero`). Self-tested and pentested; an
+> **Status:** **v1.8.0** (`versionCode 33`, package `com.cipherwell.vaultzero`). Self-tested and pentested; an
 > independent audit is still recommended before relying on it for high-risk secrets.
 
 ## Table of contents
@@ -116,11 +116,11 @@ Detailed design: [docs/CRYPTO-SPEC.md](docs/CRYPTO-SPEC.md) · controls & eviden
 
 ## Download & install
 
-Latest release: **[GitHub Releases → v1.7.23](https://github.com/cipherwell/Vault-Zero/releases/latest)**
+Latest release: **[GitHub Releases → v1.8.0](https://github.com/cipherwell/Vault-Zero/releases/latest)**
 
 | Artifact | Size | SHA-256 |
 | --- | --- | --- |
-| `VaultZero-v1.7.23.apk` (sideload) | 2,232,309 B | `7932b2f90e40a57f6ac38613ac96be1d9856ed6c72e734741507101294adb442` |
+| `VaultZero-v1.8.0.apk` (sideload) | 2,232,313 B | `b6db7e685e9741a200878fe5be5e320cf9c073ed20c46aab4df2e24065e41880` |
 
 Beta tester? Read [docs/BETA.md](docs/BETA.md) first — test data only, and how to verify the APK.
 
@@ -236,6 +236,7 @@ Full annotated tree: [docs/REPO-MAP.md](docs/REPO-MAP.md).
 | [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md) | Install/update without Google: GitHub, Obtainium, F-Droid |
 | [docs/DESIGN.md](docs/DESIGN.md) | One UI-inspired design tokens & screens |
 | [docs/PENTEST-2026-11-15.md](docs/PENTEST-2026-11-15.md) | Self-directed security assessment |
+| [docs/security/CRYPTO-PQC-REVIEW-2026-11-29.md](docs/security/CRYPTO-PQC-REVIEW-2026-11-29.md) | Cryptography and post-quantum review (Nov 2026) |
 | [docs/FAQ.md](docs/FAQ.md) | Frequently asked questions |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common problems & fixes |
 | [docs/PRIVACY.md](docs/PRIVACY.md) | Privacy policy |

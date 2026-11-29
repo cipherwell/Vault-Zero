@@ -3,6 +3,19 @@
 VaultZero is now maintained under the **Cipherwell** identity. Earlier release history was
 intentionally removed during the identity migration.
 
+## [1.8.0] — 2026-11-29
+
+### Security
+- **Argon2id memory raised 64 → 128 MiB** (t=3, p=1). New vaults use the higher cost; existing
+  vaults re-wrap both envelopes on the first successful unlock. KDF specs remain stored per envelope
+  so 64 MiB vaults and backups stay readable.
+- Added a full **cryptography / post-quantum review** ([report](docs/security/CRYPTO-PQC-REVIEW-2026-11-29.md)):
+  VaultZero has no RSA or ECC in the vault path; record encryption is AES-256-GCM, so 4096-bit RSA
+  and sntrup761 are not applicable to data at rest. The report documents the cryptographic inventory, NIST PQC standards, and a hybrid ML-KEM/ML-DSA roadmap for sync and APK signing.
+
+### Notes
+- 133 JVM/Robolectric tests / 0 failures, lint 0.
+
 ## [1.7.23] — 2026-11-22
 
 ### Removed

@@ -46,7 +46,7 @@ app/src/main/java/com/example/
 
 ### Unlock
 ```
-Master password ──Argon2id(salt,64MiB,t=3)──► password KEK
+Master password ──Argon2id(salt,128MiB,t=3)──► password KEK
                     (PBKDF2 600k for pre-1.6.0 vaults, migrated on unlock)
 Vault prefs: encryptedVmkByPassword ──AES-GCM decrypt──► VMK (in-memory SecretKey)
 DAO records ──AES-GCM decrypt + AAD check──► VaultItem models ──► allItems StateFlow

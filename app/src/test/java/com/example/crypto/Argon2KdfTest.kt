@@ -50,7 +50,7 @@ class Argon2KdfTest {
     @Test
     fun `current KDF is Argon2id at the documented strength`() {
         assertEquals(KdfAlgorithm.ARGON2ID, KdfSpec.CURRENT.algorithm)
-        assertEquals(65_536, KdfSpec.CURRENT.memoryKiB)
+        assertEquals(131_072, KdfSpec.CURRENT.memoryKiB)
         assertEquals(3, KdfSpec.CURRENT.iterations)
         assertEquals(1, KdfSpec.CURRENT.parallelism)
         assertTrue(KdfSpec.CURRENT.isSupported())

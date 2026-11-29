@@ -128,8 +128,8 @@ object VaultCrypto {
     const val MAX_ACCEPTED_ITERATIONS = 2_000_000
 
     // --- Argon2id parameters (RFC 9106) -------------------------------------------------
-    /** Current memory cost: 64 MiB. */
-    const val ARGON2_MEMORY_KIB = 65_536
+    /** Current memory cost: 128 MiB (maximum accepted by this build). */
+    const val ARGON2_MEMORY_KIB = 131_072
     /** Current time cost. */
     const val ARGON2_ITERATIONS = 3
     /** Current parallelism (single lane: derivation runs on one background thread). */
