@@ -14,11 +14,11 @@ Guardrails baked into these drafts (keep them if you edit):
 
 ## English — short (X/Twitter, Mastodon, Threads)
 
-> VaultZero is a fully offline, zero-knowledge password manager being built: no account, no
+> VaultZero is a fully offline, zero-knowledge password manager: no account, no
 > cloud, no `INTERNET` permission, no telemetry. Argon2id vaults, AES-256-GCM, BIP-39 recovery kits,
 > encrypted backups, English/Español.
 >
-> I'm opening a **small beta** on Android. Test-data only — this is pre-audit software.
+> A **small beta** is open on Android. Test-data only — this is pre-audit software.
 > APK + hashes: https://github.com/cipherwell/Vault-Zero/releases/latest
 > Not on Google Play, by design. Automatic updates: add the self-hosted F-Droid repo
 > https://cipherwell.github.io/Vault-Zero/fdroid/repo (or Obtainium, or manual APK installs).
@@ -60,11 +60,11 @@ Guardrails baked into these drafts (keep them if you edit):
 
 ## Español — corto
 
-> VaultZero es un gestor de contraseñas totalmente **offline y de conocimiento cero** que estoy
-> construyendo: sin cuenta, sin nube, sin permiso de `INTERNET`, sin telemetría. Bóvedas Argon2id,
+> VaultZero es un gestor de contraseñas totalmente **offline y de conocimiento cero**: sin cuenta, sin
+> nube, sin permiso de `INTERNET`, sin telemetría. Bóvedas Argon2id,
 > AES-256-GCM, kit de recuperación BIP-39, copias cifradas e interfaz en inglés/español.
 >
-> Abro una **beta pequeña** en Android. Solo datos de prueba: es software previo a la auditoría.
+> Hay una **beta pequeña** abierta en Android. Solo datos de prueba: es software previo a la auditoría.
 > APK y hashes: https://github.com/cipherwell/Vault-Zero/releases/latest
 > Guía: https://github.com/cipherwell/Vault-Zero/blob/main/docs/BETA.md
 >
