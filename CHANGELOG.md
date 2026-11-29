@@ -9,9 +9,11 @@ intentionally removed during the identity migration.
 - **Argon2id memory raised 64 → 128 MiB** (t=3, p=1). New vaults use the higher cost; existing
   vaults re-wrap both envelopes on the first successful unlock. KDF specs remain stored per envelope
   so 64 MiB vaults and backups stay readable.
-- Added a full **cryptography / post-quantum review** ([report](docs/security/CRYPTO-PQC-REVIEW-2026-11-29.md)):
-  VaultZero has no RSA or ECC in the vault path; record encryption is AES-256-GCM, so 4096-bit RSA
-  and sntrup761 are not applicable to data at rest. The report documents the cryptographic inventory, NIST PQC standards, and a hybrid ML-KEM/ML-DSA roadmap for sync and APK signing.
+- Added a **cryptographic inventory and post-quantum readiness review**
+  ([report](docs/security/CRYPTO-PQC-REVIEW-2026-11-29.md)). It documents the AES-256-GCM,
+  Argon2id and Keystore design, the absence of RSA/ECC from the vault path, the role of RSA-4096 in
+  APK/repository signing, and a standards-based ML-KEM/ML-DSA migration plan for future sync and
+  update signing.
 
 ### Notes
 - 133 JVM/Robolectric tests / 0 failures, lint 0.
