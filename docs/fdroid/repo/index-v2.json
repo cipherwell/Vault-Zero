@@ -14,7 +14,7 @@
       }
     },
     "address": "https://cipherwell.github.io/Vault-Zero/fdroid/repo",
-    "timestamp": 1795368467000,
+    "timestamp": 1795995105000,
     "categories": {
       "Security": {
         "name": {
@@ -26,13 +26,13 @@
   "packages": {
     "com.cipherwell.vaultzero": {
       "metadata": {
-        "added": 1795368467000,
+        "added": 1795995105000,
         "categories": [
           "Security"
         ],
-        "changelog": "https://github.com/cipherwell/Vault-Zero/blob/main/releases/v1.7.23.md",
+        "changelog": "https://github.com/cipherwell/Vault-Zero/blob/main/releases/v1.8.0.md",
         "issueTracker": "https://github.com/cipherwell/Vault-Zero/issues",
-        "lastUpdated": 1795368467000,
+        "lastUpdated": 1795995105000,
         "license": "MIT",
         "sourceCode": "https://github.com/cipherwell/Vault-Zero",
         "webSite": "https://cipherwell.github.io/Vault-Zero/",
@@ -50,12 +50,12 @@
         "preferredSigner": "6292a1fc630c200e7ec5342248ba7a6ae30a893fd882b2ad4188f699bbb607e7"
       },
       "versions": {
-        "7932b2f90e40a57f6ac38613ac96be1d9856ed6c72e734741507101294adb442": {
-          "added": 1795368467000,
+        "b6db7e685e9741a200878fe5be5e320cf9c073ed20c46aab4df2e24065e41880": {
+          "added": 1795995105000,
           "file": {
-            "name": "/VaultZero-1.7.23.apk",
-            "sha256": "7932b2f90e40a57f6ac38613ac96be1d9856ed6c72e734741507101294adb442",
-            "size": 2232309
+            "name": "/VaultZero-1.8.0.apk",
+            "sha256": "b6db7e685e9741a200878fe5be5e320cf9c073ed20c46aab4df2e24065e41880",
+            "size": 2232313
           },
           "manifest": {
             "nativecode": [
@@ -64,8 +64,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "1.7.23",
-            "versionCode": 32,
+            "versionName": "1.8.0",
+            "versionCode": 33,
             "usesSdk": {
               "minSdkVersion": 24,
               "targetSdkVersion": 36

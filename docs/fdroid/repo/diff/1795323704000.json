@@ -1,22 +1,22 @@
 {
   "repo": {
-    "timestamp": 1795368467000
+    "timestamp": 1795995105000
   },
   "packages": {
     "com.cipherwell.vaultzero": {
       "metadata": {
-        "added": 1795368467000,
-        "changelog": "https://github.com/cipherwell/Vault-Zero/blob/main/releases/v1.7.23.md",
-        "lastUpdated": 1795368467000
+        "added": 1795995105000,
+        "changelog": "https://github.com/cipherwell/Vault-Zero/blob/main/releases/v1.8.0.md",
+        "lastUpdated": 1795995105000
       },
       "versions": {
         "51abf83674748d277d2ae9a523acd18a2faa84a523a07cab343b99cdd85815ea": null,
-        "7932b2f90e40a57f6ac38613ac96be1d9856ed6c72e734741507101294adb442": {
-          "added": 1795368467000,
+        "b6db7e685e9741a200878fe5be5e320cf9c073ed20c46aab4df2e24065e41880": {
+          "added": 1795995105000,
           "file": {
-            "name": "/VaultZero-1.7.23.apk",
-            "sha256": "7932b2f90e40a57f6ac38613ac96be1d9856ed6c72e734741507101294adb442",
-            "size": 2232309
+            "name": "/VaultZero-1.8.0.apk",
+            "sha256": "b6db7e685e9741a200878fe5be5e320cf9c073ed20c46aab4df2e24065e41880",
+            "size": 2232313
           },
           "manifest": {
             "nativecode": [
@@ -25,8 +25,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "1.7.23",
-            "versionCode": 32,
+            "versionName": "1.8.0",
+            "versionCode": 33,
             "usesSdk": {
               "minSdkVersion": 24,
               "targetSdkVersion": 36
