@@ -28,7 +28,7 @@ jobs:
           distribution: 'temurin'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
           # Avoid the obsolete "tools" package that makes setup-android@v3 fail on
           # current hosted runners; install exactly what AGP 9 needs.
