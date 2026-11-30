@@ -18,7 +18,7 @@ Binaries: https://github.com/cipherwell/Vault-Zero/releases/download/v1.8.0/Vaul
 Builds:
   - versionName: 1.8.0
     versionCode: 33
-    commit: c7e43f5
+    commit: e40424e
     subdir: app
     gradle:
       - yes
@@ -26,7 +26,7 @@ Builds:
 # Previous versions; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.23
     versionCode: 32
-    commit: fd98ab1
+    commit: e30b9e1
     subdir: app
     gradle:
       - yes
@@ -34,7 +34,7 @@ Builds:
 # Previous versions; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.22
     versionCode: 31
-    commit: e520ee0
+    commit: 570402f
     subdir: app
     gradle:
       - yes
@@ -42,21 +42,21 @@ Builds:
 # Previous versions; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.21
     versionCode: 30
-    commit: 5983859
+    commit: 4f7e5f6
     subdir: app
     gradle:
       - yes
 
   - versionName: 1.7.20
     versionCode: 29
-    commit: 7bbc1e5
+    commit: 77ff043
     subdir: app
     gradle:
       - yes
 
   - versionName: 1.7.19
     versionCode: 28
-    commit: f9ebf6d
+    commit: b1c0e19
     subdir: app
     gradle:
       - yes
@@ -64,7 +64,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.18
     versionCode: 27
-    commit: db52484
+    commit: 3b0662c
     subdir: app
     gradle:
       - yes
@@ -72,7 +72,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.17
     versionCode: 26
-    commit: 88c80b6
+    commit: 53575cd
     subdir: app
     gradle:
       - yes
@@ -80,7 +80,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.16
     versionCode: 25
-    commit: fccbab6
+    commit: 22d05c3
     subdir: app
     gradle:
       - yes
@@ -88,7 +88,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.15
     versionCode: 24
-    commit: 1179e82
+    commit: 148e75f
     subdir: app
     gradle:
       - yes
@@ -96,7 +96,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.14
     versionCode: 23
-    commit: 84dadfd
+    commit: 12c9c4d
     subdir: app
     gradle:
       - yes
@@ -104,7 +104,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.13
     versionCode: 22
-    commit: 3e1dd1b
+    commit: e8a50ba
     subdir: app
     gradle:
       - yes
@@ -112,7 +112,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.12
     versionCode: 21
-    commit: 8da113b
+    commit: c0206cc
     subdir: app
     gradle:
       - yes
@@ -120,7 +120,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.11
     versionCode: 20
-    commit: ddb7f9f
+    commit: 23eb5d5
     subdir: app
     gradle:
       - yes
@@ -128,7 +128,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.10
     versionCode: 19
-    commit: 87404c0
+    commit: 810994b
     subdir: app
     gradle:
       - yes
@@ -136,7 +136,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.9
     versionCode: 18
-    commit: ed31a82
+    commit: 4d02382
     subdir: app
     gradle:
       - yes
@@ -144,7 +144,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.7
     versionCode: 16
-    commit: b47d86f
+    commit: 7d4bebd
     subdir: app
     gradle:
       - yes
@@ -152,7 +152,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.6
     versionCode: 15
-    commit: 1dbdb11
+    commit: 9323f3c
     subdir: app
     gradle:
       - yes
@@ -160,7 +160,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.5
     versionCode: 14
-    commit: b6d1315
+    commit: f643950
     subdir: app
     gradle:
       - yes
@@ -168,7 +168,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.4
     versionCode: 13
-    commit: 61c64e2
+    commit: a65f76b
     subdir: app
     gradle:
       - yes
@@ -176,7 +176,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.3
     versionCode: 12
-    commit: ec136c8
+    commit: 86168c7
     subdir: app
     gradle:
       - yes
@@ -184,7 +184,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.2
     versionCode: 11
-    commit: 55b0065
+    commit: 3cf5621
     subdir: app
     gradle:
       - yes
@@ -192,7 +192,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.1
     versionCode: 10
-    commit: e8b93a5681b8cf09efdf89cad239dfdc26231975
+    commit: 64f8c80
     subdir: app
     gradle:
       - yes
@@ -200,7 +200,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.7.0
     versionCode: 9
-    commit: a04ea4ffd4c0a9d01fc3b4e1326480e486aec3f8
+    commit: a312a28
     subdir: app
     gradle:
       - yes
@@ -208,7 +208,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.6.0
     versionCode: 8
-    commit: 5b0f8b076011fa85e2639ab9bac8e9abdcf24561
+    commit: 9b3c80f
     subdir: app
     gradle:
       - yes
@@ -216,7 +216,7 @@ Builds:
 # Previous version; kept so older tags can be rebuilt from the same recipe.
   - versionName: 1.5.0
     versionCode: 7
-    commit: 173781d2b491e3bb79b3ecf81400f96f7241258e
+    commit: e9aaf08
     subdir: app
     gradle:
       - yes
