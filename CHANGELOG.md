@@ -3,6 +3,13 @@
 VaultZero is now maintained under the **Cipherwell** identity. Earlier release history was
 intentionally removed during the identity migration.
 
+## [Unreleased]
+
+### Changed
+- Aligned the README, website, F-Droid index and generated guides with the shipped **Argon2id
+  128 MiB** profile and the current **133 JVM/Robolectric tests**.
+- Updated Kotlin/KSP, Robolectric and GitHub Actions dependencies; moved CI to `setup-java@v5`.
+
 ## [1.8.0] — 2026-11-29
 
 ### Security
