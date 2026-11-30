@@ -3,38 +3,41 @@
 VaultZero has a large JVM/Robolectric security suite, a set of on-device instrumentation tests
 (including hardware-backed biometrics), and a manual QA checklist for release builds.
 
-## Test inventory (release 1.6.0)
+## Test inventory (release 1.8.0)
 
-### JVM / Robolectric — 128 tests / 16 classes
+### JVM / Robolectric — 133 tests / 17 classes
 
 | Test class | Tests | Focus |
 | --- | ---: | --- |
-| `data/VaultRepositorySecurityTest` | 34 | AAD tamper/row-swap rejection, backup tamper/duplicate/merge/partial imports, hostile KDF (PBKDF2 count and Argon2id memory)/salt/envelope inputs, brute-force cooldown, metadata redaction, phrase/password restore, password rotation, last-used persistence/favourites |
+| `data/VaultRepositorySecurityTest` | 34 | AAD tamper/row-swap rejection, backup tamper/duplicate/merge/partial imports, hostile KDF/salt/envelope inputs, brute-force cooldown, metadata redaction, phrase/password restore, rotation, last-used/favourites |
 | `crypto/VaultCryptoTest` | 22 | AES-GCM round trips/tamper, PBKDF2 compatibility, recovery phrase checksum, TOTP validity, strength/entropy, generator/passphrase options |
-| `crypto/Argon2KdfTest` | 11 | RFC 9106 Argon2id known-answer vector (secret + associated data), deterministic/salt-bound derivation, Argon2id-vs-PBKDF2 key separation, KDF spec encode/decode round-trip, hostile/malformed spec rejection, PBKDF2 legacy dispatch |
-| `ExampleRobolectricTest` | 8 | end-to-end repository/vault flows, backup cross-vault import, clipboard clearing, auto-lock behaviour |
-| `core/SearchQueryTest` | 7 | search operators/aliases/combinations |
-| `data/VaultRepositorySetupRestoreTest` | 7 | first-run migration: standard/phrase-only restore, password keep/rotate, wrong phrase, tampered record, no-overwrite, 3.2-era PBKDF2 backup restore then Argon2id migration on unlock |
+| `crypto/Argon2KdfTest` | 11 | RFC 9106 Argon2id known-answer vector, deterministic/salt-bound derivation, key separation, spec round-trip, hostile/malformed spec rejection, legacy PBKDF2 dispatch |
+| `ExampleRobolectricTest` | 8 | end-to-end repository/vault flows, cross-vault backup import, clipboard clearing, auto-lock |
+| `data/VaultRepositorySetupRestoreTest` | 8 | first-run migration: standard/phrase-only restore, password keep/rotate, wrong phrase, tampered record, no-overwrite, 3.2-era restore then Argon2id migration |
+| `core/SearchQueryTest` | 7 | search operators, aliases and combinations |
 | `ExampleUnitTest` | 6 | small utility/format checks |
+| `data/BackupInputRobustnessTest` | 6 | malformed/hostile backup envelopes and import input validation |
 | `data/VaultRepositoryKdfMigrationTest` | 5 | PBKDF2 → Argon2id re-wrap on unlock, atomicity, failure paths, recovery path after migration |
+| `i18n/LanguageControllerTest` | 5 | system default, explicit persistence, unsupported-locale fallback, storage independent of vault prefs |
 | `core/AuditFilterTest` | 4 | audit search filters/index semantics |
-| `core/GeneratorHistoryTest` | 4 | session history cap/format |
-| `crypto/Bip39VectorsTest` | 3 | all 24 official BIP-39 vectors + 100 random entropy cross-checks against the maintained reference library; tampered checksums rejected |
+| `i18n/LocalizationCatalogTest` | 4 | EN/ES key parity, duplicate keys, format placeholder parity, translation ratio |
+| `crypto/Bip39VectorsTest` | 3 | 24 official BIP-39 vectors, random entropy cross-checks, checksum rejection |
 | `crypto/SecurityAuditEngineTest` | 3 | weak/reused/stale/2FA findings |
-| `data/VaultRepositoryRecoveryRotationTest` | 3 | rotation preserves VMK/records/fingerprint/password, retires old phrase, old/new backup phrase compatibility, locked-vault guard |
-| `core/VaultGroupingTest` | 2 | grouped-list ordering/counts |
-| `i18n/LocalizationCatalogTest` | 4 | EN/ES key parity, no duplicate keys across catalog files, identical format placeholders, translation ratio |
-| `i18n/LanguageControllerTest` | 5 | default follows system, explicit selection persists, unsupported locale falls back to English, storage independent of vault prefs |
+| `data/VaultRepositoryRecoveryRotationTest` | 3 | rotation preserves VMK/records/fingerprint, retires old phrase, backup compatibility, locked-vault guard |
+| `core/DiagnosticsReportTest` | 3 | diagnostics redaction and device/report formatting |
+| `core/HapticsPreferenceTest` | 1 | haptics preference persistence |
 
-### On-device instrumentation — 11 tests / 5 classes
+### On-device instrumentation — 15 tests / 7 classes
 
 | Test class | Tests | Focus |
 | --- | ---: | --- |
 | `crypto/BiometricKeyBindingTest` | 4 | hardware per-use key binding, auth-required flags, invalidated-key handling |
-| `data/KdfMigrationDeviceTest` | 2 | on-device PBKDF2 → Argon2id unlock migration and envelope rotation timing |
-| `data/VaultSetupDeviceTest` | 1 | full setup, seeded records for UI QA, persisted vault |
+| `i18n/LanguageDeviceTest` | 3 | Spanish resources resolve on device; persistence outside vault prefs |
+| `OfflineSecurityTest` | 3 | manifest/offline guarantees on a real device |
+| `data/KdfMigrationDeviceTest` | 2 | on-device PBKDF2 → Argon2id migration and envelope rotation |
+| `data/VaultSetupDeviceTest` | 1 | full setup and seeded records |
 | `data/VaultSetupOnlyDeviceTest` | 1 | fresh-install setup and unlock |
-| `i18n/LanguageDeviceTest` | 3 | Spanish resources ship in the APK and resolve on device, every string resolves in both languages, selection persists outside vault prefs |
+| `ExampleInstrumentedTest` | 1 | package identity check |
 
 Run them:
 

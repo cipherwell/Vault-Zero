@@ -6,7 +6,7 @@
 
 **Offline, zero-knowledge password manager and encrypted vault for Android.**
 
-AES-256-GCM · Argon2id (64 MiB, t=3) · English/Spanish · BIP-39 128-bit recovery kits · hardware biometrics · no network permission · no accounts · no telemetry
+AES-256-GCM · Argon2id (128 MiB, t=3) · English/Spanish · BIP-39 128-bit recovery kits · hardware biometrics · no network permission · no accounts · no telemetry
 
 🌐 [cipherwell.github.io/Vault-Zero](https://cipherwell.github.io/Vault-Zero/) · 📦 [GitHub Releases](https://github.com/cipherwell/Vault-Zero/releases) · 📚 [Documentation](docs/README.md)
 
@@ -73,7 +73,7 @@ More in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
 
 ### Security
 - Random 256-bit vault master key (VMK); per-record AES-256-GCM with `VaultZero_Record_v2:<id>:<type>` AAD.
-- **Argon2id** (RFC 9106: 64 MiB, 3 iterations, 1 lane) with 128-bit random salts for every new key
+- **Argon2id** (RFC 9106: 128 MiB, 3 iterations, 1 lane) with 128-bit random salts for every new key
   envelope. Vaults and backups still using PBKDF2-HMAC-SHA256 (600,000) open normally and are
   transparently migrated to Argon2id on the next successful unlock.
 - **Bilingual English (US) / Spanish (US):** every screen, dialog and error is translated, with the
@@ -102,7 +102,7 @@ More in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
 | --- | --- |
 | Records | AES-256-GCM, random per-record IV, 128-bit tag, AAD bound to record id + type |
 | Key hierarchy | Random 256-bit VMK wraps records; VMK wrapped by password KEK and recovery-phrase KEK |
-| Password KDF | Argon2id, m=64 MiB, t=3, p=1, 128-bit random salt (PBKDF2-HMAC-SHA256 600k accepted and migrated) |
+| Password KDF | Argon2id, m=128 MiB, t=3, p=1, 128-bit random salt (PBKDF2-HMAC-SHA256 600k accepted and migrated) |
 | Recovery | BIP-39 12-word phrase (128-bit entropy) with unique words; legacy v1.x phrases still accepted; encrypted under the VMK at rest; rotatable in Settings |
 | Biometrics | AES-256-GCM Keystore key, `AUTH_BIOMETRIC_STRONG`, per-use auth (`CryptoObject`), StrongBox→TEE, invalidated by biometric enrolment changes |
 | Backups | AES-256-GCM envelope, redacted metadata, 8 MiB import cap, phrase/password restore |

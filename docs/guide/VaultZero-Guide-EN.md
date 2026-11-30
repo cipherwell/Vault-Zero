@@ -377,7 +377,7 @@ suite. **An independent third-party audit has not been done yet** and is planned
 - **No Critical or High findings.**
 - **Two Medium denial-of-service bugs** in the backup importer were found and fixed before release
   (an unbounded read and a deep-JSON stack overflow). Regression tests cover both.
-- **137 automated tests / 0 failures**, lint clean; **15/15 on-device instrumentation tests** on a
+- **133 automated tests / 0 failures**, lint clean; **15/15 on-device instrumentation tests** on a
   Pixel 9 Pro XL, including biometric key binding.
 - The full report is in `docs/security/AUDIT-2026-11-21.md` in the repository.
 - If you lose both the Master Password and the Recovery Kit, the lock-screen **Reset vault** link is

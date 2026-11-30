@@ -127,8 +127,8 @@ def build(lang: str, target: Path) -> None:
                   "Ninguna app promete seguridad perfecta. VaultZero promete menos superficie de ataque, no magia.",
       "s7_eyebrow": "Self-audited · public beta" if not es else "Autoauditada · beta pública",
       "s7_h": "Receipts, not slogans." if not es else "Hechos, no eslóganes.",
-      "s7_stats": [("0","Critical / High"),("137","automated tests"),("15/15","on-device tests")] if not es else
-                  [("0","Críticos / Altos"),("137","pruebas automatizadas"),("15/15","pruebas en dispositivo")],
+      "s7_stats": [("0","Critical / High"),("133","automated tests"),("15/15","on-device tests")] if not es else
+                  [("0","Críticos / Altos"),("133","pruebas automatizadas"),("15/15","pruebas en dispositivo")],
       "s7_small": "Internal OWASP MASVS 2.1 audit + pentest · 2 Medium bugs fixed · independent audit still pending · beta: test data only" if not es else
                   "Auditoría y pentest internos OWASP MASVS 2.1 · 2 fallos Medios corregidos · falta auditoría independiente · beta: solo datos de prueba",
       "s8_eyebrow": "Beta" if not es else "Beta",
