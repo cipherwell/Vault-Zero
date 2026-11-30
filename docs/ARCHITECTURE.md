@@ -8,13 +8,13 @@ intentionally small and offline: the security-critical surface is a handful of `
 
 | Component | Version/choice |
 | --- | --- |
-| Language | Kotlin 2.2.10 |
+| Language | Kotlin 2.4.21 |
 | UI | Jetpack Compose (BOM 2024.09.00), Material 3, Material Icons |
 | Architecture | Single `MainActivity` + one `VaultViewModel`; repository/data layer |
 | Persistence | Room 2.7.0 (KSP), SharedPreferences (KTX) for envelopes/settings |
 | Crypto | JCA/JCE AES-256-GCM + Argon2id (Bouncy Castle) with PBKDF2 legacy support, `SecureRandom`, Keystore |
 | Biometrics | `androidx.biometric` 1.2.0-alpha05, `BiometricPrompt.CryptoObject` |
-| Build | AGP 9.1.1, Gradle 9.3.1, KSP 2.3.5, JDK 17 |
+| Build | AGP 9.1.1, Gradle 9.3.1, KSP 2.3.14, JDK 17 |
 | SDK | compile/target 36, min 24 |
 | Tests | JUnit4 + Robolectric + Compose/Espresso instrumentation |
 
