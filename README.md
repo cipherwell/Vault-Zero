@@ -82,7 +82,7 @@ More in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
   choice applies instantly and is stored outside the vault data.
 - **BIP-39 128-bit recovery kit** (2048-word standard, unique words); change master password without re-encrypting records; rotate an exposed kit without changing the vault.
 - Hardware-backed biometric unlock through Android Keystore + `BiometricPrompt.CryptoObject` — **per-use** authentication, invalidated when biometrics are re-enrolled. The prompt auto-appears on app open when enabled.
-- Configurable auto-lock, background lock (screen-off locks immediately; SAF picker exempt), clipboard auto-clear, `FLAG_SECURE`, Recent-Apps preview blocked.
+- Auto-lock and background lock are **off by default**; both are configurable (screen-off locks immediately when background lock is enabled; SAF picker exempt), plus clipboard auto-clear, `FLAG_SECURE` and blocked Recent-Apps previews.
 - Local security audit (weak/reused/stale/2FA), offline by construction.
 
 ### Backups

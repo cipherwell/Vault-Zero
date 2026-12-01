@@ -194,7 +194,7 @@ class VaultViewModel(application: Application) : AndroidViewModel(application) {
     private val _biometricEnabled = MutableStateFlow(false)
     val biometricEnabled: StateFlow<Boolean> = _biometricEnabled.asStateFlow()
 
-    private val _autoLockSeconds = MutableStateFlow(60)
+    private val _autoLockSeconds = MutableStateFlow(0)
     val autoLockSeconds: StateFlow<Int> = _autoLockSeconds.asStateFlow()
 
     private val _clipboardTimeoutSeconds = MutableStateFlow(30)
@@ -219,7 +219,7 @@ class VaultViewModel(application: Application) : AndroidViewModel(application) {
     private val _importOutcome = MutableStateFlow<ImportOutcome?>(null)
     val importOutcome: StateFlow<ImportOutcome?> = _importOutcome.asStateFlow()
 
-    private val _backgroundLockSeconds = MutableStateFlow(30)
+    private val _backgroundLockSeconds = MutableStateFlow(0)
     val backgroundLockSeconds: StateFlow<Int> = _backgroundLockSeconds.asStateFlow()
 
     private val _clockTicker = MutableStateFlow(System.currentTimeMillis())
@@ -266,6 +266,7 @@ class VaultViewModel(application: Application) : AndroidViewModel(application) {
     init {
         val database = VaultDatabase.getInstance(application)
         val prefs = VaultPreferences(application)
+        prefs.migrateLegacyLockDefaults()
         repository = VaultRepository(database.vaultDao(), prefs)
 
         if (!repository.isInitialized) {

@@ -181,8 +181,8 @@ fuerte y única.
 | **Apariencia** | Tema Sistema, Claro u Oscuro. |
 | **Vibración sutil** | Vibraciones cortas al cambiar opciones, deslizar controles y un pulso suave al desbloquear. Activada por defecto; se apaga aquí. |
 | **Idioma** | Inglés o español, independiente del idioma del teléfono. |
-| **Bloqueo automático por inactividad** | Bloquea tras 30 s, 1, 5 o 15 minutos sin interacción. |
-| **Bloquear en segundo plano** | Bloquea 15 s, 30 s o 1 minuto después de salir de la app; también al apagar la pantalla. |
+| **Bloqueo automático por inactividad** | Apagado por defecto; al activarlo, bloquea tras 30 s, 1, 5 o 15 minutos sin interacción. |
+| **Bloquear en segundo plano** | Apagado por defecto; al activarlo, bloquea 15 s, 30 s o 1 minuto después de salir de la app, y al apagar la pantalla. |
 | **Borrado automático del portapapeles** | Limpia los secretos copiados tras 15, 30 o 60 segundos, o al bloquear si está en Apagado. |
 | **Desbloqueo biométrico rápido** | Desbloquea con huella o rostro en lugar de escribir la contraseña maestra. |
 | **Cambiar contraseña maestra** | Vuelve a envolver la clave de la bóveda con una nueva contraseña. Tus registros y el kit siguen siendo válidos. |
@@ -258,8 +258,8 @@ sencilla.
 - El **desbloqueo biométrico** usa una clave que vive en el **Keystore** del teléfono (TEE/StrongBox) y
   exige una comprobación nueva de huella o rostro en cada uso. La clave se invalida si se vuelven a
   registrar biometrías.
-- El **bloqueo automático** borra la clave de la memoria tras inactividad, al pasar a segundo plano o al
-  apagar la pantalla.
+- Cuando el **bloqueo automático** está activado, borra la clave de la memoria tras inactividad; el
+  bloqueo en segundo plano también puede hacerlo al salir de la app o apagar la pantalla.
 - **Las capturas de pantalla están bloqueadas** con `FLAG_SECURE`; la app también se oculta de la vista
   previa de Recientes.
 - Los **secretos del portapapeles** se marcan como sensibles y se borran con el temporizador o al
@@ -398,7 +398,7 @@ revisión criptográfica, un corpus de copias malformadas y la suite completa de
 - **Dos fallos Medios de denegación de servicio** en el importador de copias se encontraron y se
   corrigieron antes de publicar (una lectura sin límite y un desbordamiento de pila con JSON muy
   anidado). Hay pruebas de regresión para ambos.
-- **140 pruebas automatizadas / 0 fallos**, lint limpio; **15/15 pruebas de instrumentación en un Pixel
+- **142 pruebas automatizadas / 0 fallos**, lint limpio; **15/15 pruebas de instrumentación en un Pixel
   9 Pro XL**, incluidas las de vinculación biométrica.
 - El informe completo está en `docs/security/AUDIT-2026-11-21.md` dentro del repositorio.
 - **Todavía no hay una auditoría independiente de terceros**; está prevista antes de la versión estable 1.0.

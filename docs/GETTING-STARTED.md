@@ -86,8 +86,8 @@ Open **Settings → Security Controls**:
 
 | Setting | Default | Notes |
 | --- | --- | --- |
-| Auto-Lock Inactivity | 60 s | 30 s / 1 m / 5 m / 15 m, or Off (manual lock only) |
-| Lock in Background | 30 s | Off / 15 s / 60 s; **screen-off locks immediately**; file picker is exempt |
+| Auto-Lock Inactivity | Off | 30 s / 1 m / 5 m / 15 m, or Off (manual lock only) |
+| Lock in Background | Off | Off / 15 s / 30 s / 60 s; when enabled, **screen-off locks immediately**; file picker is exempt |
 | Auto-Clear Clipboard | 30 s | Off / 15 s / 30 s / 60 s; Off still wipes on vault lock |
 | Fast Biometric Unlock | off | Hardware per-use authentication |
 

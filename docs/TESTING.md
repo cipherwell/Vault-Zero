@@ -5,7 +5,7 @@ VaultZero has a large JVM/Robolectric security suite, a set of on-device instrum
 
 ## Test inventory (current main)
 
-### JVM / Robolectric — 140 tests / 18 classes
+### JVM / Robolectric — 142 tests / 19 classes
 
 | Test class | Tests | Focus |
 | --- | ---: | --- |
@@ -27,6 +27,7 @@ VaultZero has a large JVM/Robolectric security suite, a set of on-device instrum
 | `core/DiagnosticsReportTest` | 3 | diagnostics redaction and device/report formatting |
 | `core/HapticsPreferenceTest` | 1 | haptics preference persistence |
 | `core/VaultAlphabetIndexTest` | 7 | A–Z normalization (accents, punctuation, `#`), title ordering, section construction, available-letter sets |
+| `data/LockDefaultsTest` | 2 | fresh auto-lock/background-lock defaults Off; legacy 60 s/30 s migration preserves explicit choices |
 
 ### On-device instrumentation — 15 tests / 7 classes
 

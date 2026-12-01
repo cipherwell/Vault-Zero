@@ -62,7 +62,7 @@ can replace one with **Settings → Generate New Recovery Kit**.
 out with a Gradle flag for automation only; never distribute those.
 
 **Can I turn auto-lock or clipboard clearing off?**
-Yes: Settings → Security Controls has Off for both. Clipboard Off still wipes the app's own cached
+Yes: both are **Off by default**; Settings → Security Controls also has Off. Clipboard Off still wipes the app's own cached
 secret when the vault locks. Background lock can be Off/15/30/60 s; screen-off locks immediately
 when enabled.
 

@@ -10,14 +10,16 @@ intentionally removed during the identity migration.
   with a floating letter bubble, haptic ticks, dimmed unavailable letters and TalkBack actions.
   Using the rail switches the list to Title A–Z so the index always matches the visible order.
 
+### Changed
+- Auto-lock and background-lock defaults are now **Off**. Existing installs still on the old
+  60 s / 30 s defaults migrate to Off once; explicit non-default choices are preserved.
+- Aligned the README, website, F-Droid index and generated guides with the shipped **Argon2id
+  128 MiB** profile and the current **142 JVM/Robolectric tests**.
+- Updated Kotlin/KSP, Robolectric and GitHub Actions dependencies; moved CI to `setup-java@v5`.
+
 ### Fixed
 - Item editor: long private notes no longer push Cancel/Save off-screen. The footer is pinned,
   multiline notes are capped and scroll internally, and the editor is IME-safe.
-
-### Changed
-- Aligned the README, website, F-Droid index and generated guides with the shipped **Argon2id
-  128 MiB** profile and the current **140 JVM/Robolectric tests**.
-- Updated Kotlin/KSP, Robolectric and GitHub Actions dependencies; moved CI to `setup-java@v5`.
 
 ## [1.8.0] — 2026-11-29
 

@@ -102,8 +102,8 @@ System / Light / Dark. Persisted; system-bar icon contrast follows the theme.
 ### Security controls
 | Setting | Options | Notes |
 | --- | --- | --- |
-| Auto-Lock Inactivity | Off, 30 s, 1 m, 5 m, 15 m | Default 60 s; Off = manual lock only |
-| Lock in Background | Off, 15 s, 30 s, 1 m | Default 30 s; screen-off locks immediately; SAF picker exempt |
+| Auto-Lock Inactivity | Off, 30 s, 1 m, 5 m, 15 m | **Off by default**; choose a timeout to lock after inactivity |
+| Lock in Background | Off, 15 s, 30 s, 1 m | **Off by default**; when enabled, screen-off locks immediately; SAF picker exempt |
 | Auto-Clear Clipboard | Off, 15 s, 30 s, 60 s | Default 30 s; Off still clears owned clip on lock |
 | Fast Biometric Unlock | Switch | Enables hardware per-use biometric prompt |
 | Change Master Password | Dialog | Records unchanged; recovery kit remains valid |

@@ -175,8 +175,8 @@ The score starts at 100 and drops for each issue. Grades are **A+ / A / B / C / 
 | **Appearance** | System, Light or Dark theme. |
 | **Subtle haptics** | Short vibrations for toggles, sliders and a gentle pulse on unlock. On by default; switch off here. |
 | **Language** | English or Spanish, independent of the phone language. |
-| **Auto-Lock Inactivity** | Locks after 30 s, 1, 5 or 15 minutes without interaction. |
-| **Lock In Background** | Locks 15 s, 30 s or 1 minute after you leave the app; also locks when the screen turns off. |
+| **Auto-Lock Inactivity** | Off by default; locks after 30 s, 1, 5 or 15 minutes without interaction when enabled. |
+| **Lock In Background** | Off by default; when enabled, locks 15 s, 30 s or 1 minute after you leave the app, and when the screen turns off. |
 | **Auto-Clear Clipboard** | Clears copied secrets after 15, 30 or 60 seconds, or on lock when set to Off. |
 | **Fast Biometric Unlock** | Unlock with fingerprint/face instead of typing the Master Password. |
 | **Change Master Password** | Re-wraps the vault key with a new password. Your records and Recovery Kit stay valid. |
@@ -377,7 +377,7 @@ suite. **An independent third-party audit has not been done yet** and is planned
 - **No Critical or High findings.**
 - **Two Medium denial-of-service bugs** in the backup importer were found and fixed before release
   (an unbounded read and a deep-JSON stack overflow). Regression tests cover both.
-- **140 automated tests / 0 failures**, lint clean; **15/15 on-device instrumentation tests** on a
+- **142 automated tests / 0 failures**, lint clean; **15/15 on-device instrumentation tests** on a
   Pixel 9 Pro XL, including biometric key binding.
 - The full report is in `docs/security/AUDIT-2026-11-21.md` in the repository.
 - If you lose both the Master Password and the Recovery Kit, the lock-screen **Reset vault** link is

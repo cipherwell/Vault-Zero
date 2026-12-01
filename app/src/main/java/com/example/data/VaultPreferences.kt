@@ -40,6 +40,8 @@ class VaultPreferences(
 
         /** Pre-1.6.0 shared work factor; read-only fallback, never written again. */
         private const val KEY_LEGACY_ITERATIONS = "kdf_iterations"
+
+        private const val KEY_LOCK_DEFAULTS_MIGRATED = "lock_defaults_off_migrated"
     }
 
     var isInitialized: Boolean
@@ -112,13 +114,28 @@ class VaultPreferences(
         set(value) = prefs.edit(commit = true) { putString("key_fingerprint", value) }
 
     var autoLockSeconds: Int
-        get() = prefs.getInt("auto_lock_seconds", 60)
+        get() = prefs.getInt("auto_lock_seconds", 0)
         set(value) = prefs.edit { putInt("auto_lock_seconds", value) }
 
     /** Lock when the app leaves the foreground/ screen off after N seconds (0 = off). */
     var backgroundLockSeconds: Int
-        get() = prefs.getInt("background_lock_seconds", 30)
+        get() = prefs.getInt("background_lock_seconds", 0)
         set(value) = prefs.edit { putInt("background_lock_seconds", value) }
+
+    /**
+     * One-time migration for the old security defaults (60 s inactivity / 30 s background).
+     * Explicit non-default choices are preserved; the two old default values are reset to Off.
+     */
+    fun migrateLegacyLockDefaults() {
+        if (prefs.getBoolean(KEY_LOCK_DEFAULTS_MIGRATED, false)) return
+        val auto = prefs.getInt("auto_lock_seconds", 0)
+        val background = prefs.getInt("background_lock_seconds", 0)
+        prefs.edit(commit = true) {
+            if (auto == 60) putInt("auto_lock_seconds", 0)
+            if (background == 30) putInt("background_lock_seconds", 0)
+            putBoolean(KEY_LOCK_DEFAULTS_MIGRATED, true)
+        }
+    }
 
     var clipboardTimeoutSeconds: Int
         get() = prefs.getInt("clipboard_timeout_seconds", 30)
