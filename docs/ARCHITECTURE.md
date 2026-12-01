@@ -14,7 +14,7 @@ intentionally small and offline: the security-critical surface is a handful of `
 | Persistence | Room 2.7.0 (KSP), SharedPreferences (KTX) for envelopes/settings |
 | Crypto | JCA/JCE AES-256-GCM + Argon2id (Bouncy Castle) with PBKDF2 legacy support, `SecureRandom`, Keystore |
 | Biometrics | `androidx.biometric` 1.2.0-alpha05, `BiometricPrompt.CryptoObject` |
-| Build | AGP 9.1.1, Gradle 9.3.1, KSP 2.3.14, JDK 17 |
+| Build | AGP 9.5.3, Gradle 9.9.2, KSP 2.3.14, JDK 17 |
 | SDK | compile/target 36, min 24 |
 | Tests | JUnit4 + Robolectric + Compose/Espresso instrumentation |
 

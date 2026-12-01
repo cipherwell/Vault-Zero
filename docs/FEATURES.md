@@ -1,6 +1,6 @@
 # VaultZero feature guide
 
-This is the user-facing reference for release `1.1.0`. For security internals see
+This is the user-facing reference for release `1.9.0`. For security internals see
 [CRYPTO-SPEC.md](CRYPTO-SPEC.md); for installation see [GETTING-STARTED.md](GETTING-STARTED.md).
 
 ## First-run restore (phone-to-phone migration)

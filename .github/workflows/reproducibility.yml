@@ -21,6 +21,6 @@ jobs:
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       - uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.3.1'
+          gradle-version: '9.9.2'
       - name: Build twice and compare
         run: ./scripts/verify-reproducible.sh

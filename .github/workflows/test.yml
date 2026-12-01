@@ -35,7 +35,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.3.1'
+          gradle-version: '9.9.2'
 
       - name: Unit tests and lint
         run: ./gradlew --console=plain :app:testDebugUnitTest :app:lintDebug

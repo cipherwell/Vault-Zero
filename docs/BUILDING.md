@@ -4,9 +4,9 @@
 
 | Tool | Version |
 | --- | --- |
-| JDK | **17** (AGP 9.1.1 toolchain; JDK 21+ without javac may fail) |
+| JDK | **17** (AGP 9.5.3 toolchain; JDK 21+ without javac may fail) |
 | Android SDK | platform **36**, build-tools 36.x |
-| Gradle | wrapper included (9.3.1) |
+| Gradle | wrapper included (9.9.2) |
 | Device/emulator | Android 7.0+ (API 24); biometric tests need enrolled biometrics/API 30+ |
 
 Example environment:

@@ -3,7 +3,7 @@
 VaultZero is now maintained under the **Cipherwell** identity. Earlier release history was
 intentionally removed during the identity migration.
 
-## [Unreleased]
+## [1.9.0] — 2026-12-01
 
 ### Added
 - A–Z index rail on ungrouped vault lists: tap or drag to jump between alphabetical sections,
@@ -16,6 +16,7 @@ intentionally removed during the identity migration.
 - Aligned the README, website, F-Droid index and generated guides with the shipped **Argon2id
   128 MiB** profile and the current **142 JVM/Robolectric tests**.
 - Updated Kotlin/KSP, Robolectric and GitHub Actions dependencies; moved CI to `setup-java@v5`.
+- Upgraded the build toolchain to Gradle **9.9.2** and AGP **9.5.3** (JDK 17).
 
 ### Fixed
 - Item editor: long private notes no longer push Cancel/Save off-screen. The footer is pinned,
