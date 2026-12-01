@@ -1,17 +1,24 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
@@ -24,6 +31,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -49,8 +57,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
+import androidx.activity.compose.BackHandler
 import com.example.R
 import com.example.crypto.VaultCrypto
 import com.example.model.ApiSecretPayload
@@ -179,27 +186,37 @@ fun ItemEditorDialog(
     val defaultTitleIdentity = stringResource(R.string.item_default_title_identity)
     val defaultCategory = stringResource(R.string.item_default_category)
 
-    Dialog(
-        onDismissRequest = { requestClose() },
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+    BackHandler { requestClose() }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.62f))
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .padding(vertical = 16.dp),
+        contentAlignment = Alignment.Center,
     ) {
-        VaultCard(
-            shape = RoundedCornerShape(30.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            border = androidx.compose.foundation.BorderStroke(
-                1.dp,
-                MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
-            ),
-            modifier = Modifier
-                .fillMaxWidth(0.95f)
-                .padding(vertical = 20.dp)
-                .testTag("item_editor_card")
-        ) {
+            VaultCard(
+                shape = RoundedCornerShape(30.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = androidx.compose.foundation.BorderStroke(
+                    1.dp,
+                    MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+                ),
+                modifier = Modifier
+                    .fillMaxWidth(0.95f)
+                    .fillMaxHeight(0.94f)
+                    .testTag("item_editor_card")
+            ) {
             Column(
                 modifier = Modifier
+                    .fillMaxSize()
                     .padding(22.dp)
-                    .verticalScroll(rememberScrollState())
             ) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
+                ) {
                 // Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -345,7 +362,8 @@ fun ItemEditorDialog(
                             label = { Text(stringResource(R.string.item_field_private_notes_optional)) },
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(18.dp),
-                            minLines = 2
+                            minLines = 3,
+                            maxLines = 6
                         )
                     }
 
@@ -420,7 +438,9 @@ fun ItemEditorDialog(
                             onValueChange = { cardNotes = it },
                             label = { Text(stringResource(R.string.item_field_card_notes_optional)) },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(18.dp)
+                            shape = RoundedCornerShape(18.dp),
+                            minLines = 3,
+                            maxLines = 6
                         )
                     }
 
@@ -486,7 +506,9 @@ fun ItemEditorDialog(
                             onValueChange = { apiNotes = it },
                             label = { Text(stringResource(R.string.item_field_notes_optional)) },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(18.dp)
+                            shape = RoundedCornerShape(18.dp),
+                            minLines = 3,
+                            maxLines = 6
                         )
                     }
 
@@ -552,7 +574,9 @@ fun ItemEditorDialog(
                             onValueChange = { cryptoNotes = it },
                             label = { Text(stringResource(R.string.item_field_notes_optional)) },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(18.dp)
+                            shape = RoundedCornerShape(18.dp),
+                            minLines = 3,
+                            maxLines = 6
                         )
                     }
 
@@ -563,7 +587,8 @@ fun ItemEditorDialog(
                             label = { Text(stringResource(R.string.item_field_secure_note)) },
                             modifier = Modifier.fillMaxWidth().testTag("editor_note_input"),
                             shape = RoundedCornerShape(18.dp),
-                            minLines = 6
+                            minLines = 6,
+                            maxLines = 10
                         )
                     }
 
@@ -620,12 +645,20 @@ fun ItemEditorDialog(
                             onValueChange = { idNotes = it },
                             label = { Text(stringResource(R.string.item_field_notes_optional)) },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(18.dp)
+                            shape = RoundedCornerShape(18.dp),
+                            minLines = 3,
+                            maxLines = 6
                         )
                     }
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
+                }
+
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                    modifier = Modifier.padding(top = 14.dp, bottom = 14.dp),
+                )
 
                 // Action Buttons
                 Row(
@@ -680,7 +713,7 @@ fun ItemEditorDialog(
                     }
                 }
             }
-        }
+            }
     }
 
     if (showDiscardConfirm) {
