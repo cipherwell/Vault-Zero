@@ -34,6 +34,8 @@
     <string name="vault_clear_search">Clear search</string>
     <string name="vault_filter_all">All</string>
     <string name="vault_favorites">Favorites</string>
+    <string name="vault_alphabet_index">Alphabet index</string>
+    <string name="vault_alphabet_jump">Jump to %1$s</string>
 
     <!-- Vault list: empty states -->
     <string name="vault_empty_search_title">No matches for \"%1$s\"</string>

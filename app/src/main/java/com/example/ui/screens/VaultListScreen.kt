@@ -47,6 +47,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.TextButton
 import com.example.core.Haptics
+import com.example.core.VaultAlphabetIndex
 import com.example.core.VaultGrouping
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -105,6 +106,7 @@ import com.example.model.VaultItem
 import com.example.model.VaultType
 import com.example.ui.VaultNavTab
 import com.example.ui.VaultViewModel
+import com.example.ui.components.AlphabetIndexBar
 import com.example.ui.components.TotpLiveBadge
 import com.example.ui.components.VaultTypeIcon
 import com.example.ui.theme.CyberCyan
@@ -140,6 +142,11 @@ fun VaultListScreen(
     BackHandler(enabled = selectionActive) { viewModel.clearSelection() }
     val sortOption by viewModel.sortOption.collectAsState()
     val listState = rememberLazyListState()
+    val alphabetSections = remember(items) { VaultAlphabetIndex.sections(items) }
+    val availableAlphabetLetters = remember(items) { VaultAlphabetIndex.availableLetters(items) }
+    var pendingAlphabetLetter by remember { mutableStateOf<Char?>(null) }
+    var alphabetSelectionPreview by remember { mutableStateOf<Char?>(null) }
+    val showAlphabetRail = !groupByType && !selectionActive && items.isNotEmpty()
 
     // One UI large-title behaviour: the title collapses into a compact bar as the
     // content scrolls, and the pinned controls stay put.
@@ -154,8 +161,37 @@ fun VaultListScreen(
 
     // A shorter filtered list must start at the top: keeping the scroll offset
     // was the "category changed but the screen still shows something else" bug.
-    LaunchedEffect(searchQuery, selectedType, favoritesOnly, sortOption) {
+    LaunchedEffect(searchQuery, selectedType, favoritesOnly) {
+        pendingAlphabetLetter = null
+        alphabetSelectionPreview = null
         listState.scrollToItem(0)
+    }
+    LaunchedEffect(alphabetSelectionPreview) {
+        if (alphabetSelectionPreview != null) {
+            delay(3000)
+            alphabetSelectionPreview = null
+        }
+    }
+    LaunchedEffect(sortOption) {
+        if (pendingAlphabetLetter == null) listState.scrollToItem(0)
+    }
+    LaunchedEffect(pendingAlphabetLetter, sortOption, alphabetSections) {
+        val letter = pendingAlphabetLetter ?: return@LaunchedEffect
+        if (sortOption != VaultSortOption.TITLE) return@LaunchedEffect
+        val section = alphabetSections.indexOfFirst { it.letter == letter }
+        if (section >= 0) {
+            listState.scrollToItem(section * 2)
+        }
+        pendingAlphabetLetter = null
+    }
+    val currentAlphabetLetter by remember(alphabetSections, sortOption) {
+        derivedStateOf {
+            if (sortOption == VaultSortOption.TITLE) {
+                alphabetSections.getOrNull(listState.firstVisibleItemIndex / 2)?.letter
+            } else {
+                null
+            }
+        }
     }
 
     Box(modifier = modifier.fillMaxSize()) {
@@ -595,24 +631,82 @@ fun VaultListScreen(
                     }
                 }
             } else {
-                LazyColumn(
-                    state = listState,
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 110.dp)
-                ) {
-                    if (groupByType) {
-                        VaultGrouping.group(items).forEach { section ->
-                            item(key = "h-${section.type.name}") {
-                                Text(
-                                    text = stringResource(vaultTypeLabelRes(section.type)),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(start = 6.dp, top = 16.dp, bottom = 8.dp)
-                                )
+                Box(modifier = Modifier.fillMaxSize()) {
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(
+                            start = 20.dp,
+                            end = if (showAlphabetRail) 68.dp else 20.dp,
+                            top = 8.dp,
+                            bottom = 110.dp,
+                        )
+                    ) {
+                        if (groupByType) {
+                            VaultGrouping.group(items).forEach { section ->
+                                item(key = "h-${section.type.name}") {
+                                    Text(
+                                        text = stringResource(vaultTypeLabelRes(section.type)),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(start = 6.dp, top = 16.dp, bottom = 8.dp)
+                                    )
+                                }
+                                item(key = "c-${section.type.name}") {
+                                    OneUiVaultCard(
+                                        items = section.items,
+                                        clockTicker = clockTicker,
+                                        selectionActive = selectionActive,
+                                        selectedIds = selectedIds,
+                                        onTapItem = { item ->
+                                            if (selectionActive) viewModel.toggleSelection(item.id) else viewModel.viewItem(item)
+                                        },
+                                        onLongItem = { item ->
+                                            if (selectionActive) viewModel.toggleSelection(item.id)
+                                            else viewModel.enterSelectionMode(item.id)
+                                        },
+                                        onToggleFavorite = { item -> viewModel.toggleFavorite(item) },
+                                        onCopyPrimary = { item, label, value ->
+                                            viewModel.copySecurely(label, value, isSensitive = true, itemId = item.id)
+                                        },
+                                        onCopyTotp = { item, code ->
+                                            viewModel.copySecurely(copy2faCodeLabel, code, isSensitive = true, itemId = item.id)
+                                        },
+                                    )
+                                }
                             }
-                            item(key = "c-${section.type.name}") {
+                        } else if (sortOption == VaultSortOption.TITLE) {
+                            alphabetSections.forEachIndexed { sectionIndex, section ->
+                                item(key = "alpha-h-${section.letter}") {
+                                    AlphabetSectionHeader(section.letter, first = sectionIndex == 0)
+                                }
+                                item(key = "alpha-c-${section.letter}") {
+                                    OneUiVaultCard(
+                                        items = section.items,
+                                        clockTicker = clockTicker,
+                                        selectionActive = selectionActive,
+                                        selectedIds = selectedIds,
+                                        onTapItem = { item ->
+                                            if (selectionActive) viewModel.toggleSelection(item.id) else viewModel.viewItem(item)
+                                        },
+                                        onLongItem = { item ->
+                                            if (selectionActive) viewModel.toggleSelection(item.id)
+                                            else viewModel.enterSelectionMode(item.id)
+                                        },
+                                        onToggleFavorite = { item -> viewModel.toggleFavorite(item) },
+                                        onCopyPrimary = { item, label, value ->
+                                            viewModel.copySecurely(label, value, isSensitive = true, itemId = item.id)
+                                        },
+                                        onCopyTotp = { item, code ->
+                                            viewModel.copySecurely(copy2faCodeLabel, code, isSensitive = true, itemId = item.id)
+                                        },
+                                    )
+                                }
+                            }
+                        } else {
+                            item(key = "all") {
                                 OneUiVaultCard(
-                                    items = section.items,
+                                    items = items,
                                     clockTicker = clockTicker,
                                     selectionActive = selectionActive,
                                     selectedIds = selectedIds,
@@ -633,29 +727,24 @@ fun VaultListScreen(
                                 )
                             }
                         }
-                    } else {
-                        item(key = "all") {
-                            OneUiVaultCard(
-                                items = items,
-                                clockTicker = clockTicker,
-                                selectionActive = selectionActive,
-                                selectedIds = selectedIds,
-                                onTapItem = { item ->
-                                    if (selectionActive) viewModel.toggleSelection(item.id) else viewModel.viewItem(item)
-                                },
-                                onLongItem = { item ->
-                                    if (selectionActive) viewModel.toggleSelection(item.id)
-                                    else viewModel.enterSelectionMode(item.id)
-                                },
-                                onToggleFavorite = { item -> viewModel.toggleFavorite(item) },
-                                onCopyPrimary = { item, label, value ->
-                                    viewModel.copySecurely(label, value, isSensitive = true, itemId = item.id)
-                                },
-                                onCopyTotp = { item, code ->
-                                    viewModel.copySecurely(copy2faCodeLabel, code, isSensitive = true, itemId = item.id)
-                                },
-                            )
-                        }
+                    }
+
+                    if (showAlphabetRail) {
+                        AlphabetIndexBar(
+                            letters = VaultAlphabetIndex.letters,
+                            availableLetters = availableAlphabetLetters,
+                            selectedLetter = alphabetSelectionPreview ?: currentAlphabetLetter,
+                            onLetterSelected = { letter ->
+                                pendingAlphabetLetter = letter
+                                alphabetSelectionPreview = letter
+                                if (sortOption != VaultSortOption.TITLE) {
+                                    viewModel.setSortOption(VaultSortOption.TITLE)
+                                }
+                            },
+                            modifier = Modifier
+                                .align(Alignment.CenterEnd)
+                                .padding(end = 4.dp, top = 12.dp, bottom = 104.dp),
+                        )
                     }
                 }
             }
@@ -754,6 +843,19 @@ private fun OneUiVaultCard(
             }
         }
     }
+}
+
+@Composable
+private fun AlphabetSectionHeader(letter: Char, first: Boolean) {
+    Text(
+        text = letter.toString(),
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.primary,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier
+            .padding(start = 6.dp, top = if (first) 8.dp else 16.dp, bottom = 7.dp)
+            .testTag("alphabet_header_$letter"),
+    )
 }
 
 @Composable

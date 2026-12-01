@@ -5,9 +5,14 @@ intentionally removed during the identity migration.
 
 ## [Unreleased]
 
+### Added
+- A–Z index rail on ungrouped vault lists: tap or drag to jump between alphabetical sections,
+  with a floating letter bubble, haptic ticks, dimmed unavailable letters and TalkBack actions.
+  Using the rail switches the list to Title A–Z so the index always matches the visible order.
+
 ### Changed
 - Aligned the README, website, F-Droid index and generated guides with the shipped **Argon2id
-  128 MiB** profile and the current **133 JVM/Robolectric tests**.
+  128 MiB** profile and the current **140 JVM/Robolectric tests**.
 - Updated Kotlin/KSP, Robolectric and GitHub Actions dependencies; moved CI to `setup-java@v5`.
 
 ## [1.8.0] — 2026-11-29

@@ -43,6 +43,7 @@ A fresh install offers two paths: create a new vault, or **Restore from Backup**
 | Filter chips | All / Favourites / per-type; exclusive views (selecting one clears the others) |
 | Rows | Tap to open details, long-press to select, copy button for the primary secret, inline 2FA code |
 | Undo pill | Appears after deletes for ~10 seconds; restores the removed records |
+| A–Z rail | Drag the right edge to jump between title initials; selecting a letter uses Title A–Z. The bubble, haptics and TalkBack actions follow the access settings. |
 | Multi-select | Bulk favourite and bulk delete |
 
 **Search syntax**

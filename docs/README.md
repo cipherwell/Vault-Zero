@@ -30,6 +30,7 @@ Start here. Documents are grouped by intent; every file is self-contained and li
 
 ### I want design/branding assets
 - [DESIGN.md](DESIGN.md) — One UI-inspired tokens, typography, screen inventory, icon.
+- [design/ALPHABET-INDEX.md](design/ALPHABET-INDEX.md) — A–Z rail research, interaction and accessibility.
 - [SCREENSHOTS.md](SCREENSHOTS.md) — current screenshots and archive.
 - [store/README.md](../store/README.md) — listing assets (Play pack archived); [fastlane/](../fastlane) — F-Droid metadata.
 
@@ -47,6 +48,7 @@ Start here. Documents are grouped by intent; every file is self-contained and li
 | [TESTING.md](TESTING.md) | JVM/device test inventory, commands, manual QA matrix |
 | [RELEASING.md](RELEASING.md) | Versioning, signing, GitHub/F-Droid release steps |
 | [DESIGN.md](DESIGN.md) | Design language, tokens, typography, app icon |
+| [design/ALPHABET-INDEX.md](design/ALPHABET-INDEX.md) | A–Z rail research and interaction contract |
 | [FAQ.md](FAQ.md) | Common questions |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Fixes for install/backup/biometric issues |
 | [SCREENSHOTS.md](SCREENSHOTS.md) | Screenshot gallery and archive |

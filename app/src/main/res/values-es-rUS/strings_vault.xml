@@ -37,6 +37,8 @@
     <string name="vault_clear_search">Borrar búsqueda</string>
     <string name="vault_filter_all">Todos</string>
     <string name="vault_favorites">Favoritos</string>
+    <string name="vault_alphabet_index">Índice alfabético</string>
+    <string name="vault_alphabet_jump">Ir a %1$s</string>
 
     <!-- Lista de la bóveda: estados vacíos -->
     <string name="vault_empty_search_title">No hay coincidencias para \"%1$s\"</string>

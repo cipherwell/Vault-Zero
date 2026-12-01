@@ -69,6 +69,7 @@ More in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
 - Live RFC 6238 TOTP codes (30 s) inline in the list and in a dedicated **2FA dashboard**.
 - Search operators: `type:login`, `tag:work`, `is:fav`, and audit-backed filters `is:weak`, `is:reused`, `is:stale`, `is:no2fa`, `is:clean`.
 - Sort by favourites, title, recently updated or recently used; optional grouping by type; multi-select bulk delete/favourite; undo delete.
+- **A–Z index rail** on long lists: drag the right edge to jump between title initials, with an animated letter bubble, haptic ticks and TalkBack jump actions.
 - Copy actions are sensitive-clipboard aware; revealed secrets re-mask after 15 seconds.
 
 ### Security

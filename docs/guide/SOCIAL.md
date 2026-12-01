@@ -38,7 +38,7 @@ The trade-off: backups are manual. That is the point. Public beta — start with
 **3. Security, honestly**
 ```
 AES-256-GCM, Argon2id (128 MiB, deliberately slow), BIP-39 recovery kit, biometric unlock, FLAG_SECURE.
-133 automated tests + 15 on-device tests, no Critical/High findings in the internal audit.
+140 automated tests + 15 on-device tests, no Critical/High findings in the internal audit.
 
 VaultZero has not yet had an independent audit, and no app can protect a rooted phone or a keylogger.
 VaultZero is a public beta — smaller attack surface, not magic.
@@ -66,7 +66,7 @@ La contrapartida: las copias son manuales. Ese es el punto. Beta pública: empie
 **3. Seguridad, con honestidad**
 ```
 AES-256-GCM, Argon2id (128 MiB, lento a propósito), kit de recuperación BIP-39, biometría y FLAG_SECURE.
-133 pruebas automatizadas + 15 en dispositivo, sin hallazgos Críticos/Altos en la auditoría interna.
+140 pruebas automatizadas + 15 en dispositivo, sin hallazgos Críticos/Altos en la auditoría interna.
 
 VaultZero todavía no tiene una auditoría independiente, y ninguna app protege un teléfono rooteado o un keylogger.
 VaultZero es una beta pública: menos superficie de ataque, no magia.

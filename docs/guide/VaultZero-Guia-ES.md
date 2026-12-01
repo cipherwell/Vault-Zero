@@ -398,7 +398,7 @@ revisión criptográfica, un corpus de copias malformadas y la suite completa de
 - **Dos fallos Medios de denegación de servicio** en el importador de copias se encontraron y se
   corrigieron antes de publicar (una lectura sin límite y un desbordamiento de pila con JSON muy
   anidado). Hay pruebas de regresión para ambos.
-- **133 pruebas automatizadas / 0 fallos**, lint limpio; **15/15 pruebas de instrumentación en un Pixel
+- **140 pruebas automatizadas / 0 fallos**, lint limpio; **15/15 pruebas de instrumentación en un Pixel
   9 Pro XL**, incluidas las de vinculación biométrica.
 - El informe completo está en `docs/security/AUDIT-2026-11-21.md` dentro del repositorio.
 - **Todavía no hay una auditoría independiente de terceros**; está prevista antes de la versión estable 1.0.

@@ -10,6 +10,12 @@ the README and Play/F-Droid listings. Files live in `screenshots/`; legacy sets 
 | :---: | :---: |
 | <img src="screenshots/oneui-vault-dark.png" width="300"> | <img src="screenshots/oneui-vault-light.png" width="300"> |
 
+## Alphabet index
+
+| Rail active |
+| :---: |
+| <img src="screenshots/oneui-alphabet-index.png" width="300"> |
+
 ## 2FA dashboard / grouped list
 
 | 2FA codes | Grouped + collapsed title |

@@ -3,9 +3,9 @@
 VaultZero has a large JVM/Robolectric security suite, a set of on-device instrumentation tests
 (including hardware-backed biometrics), and a manual QA checklist for release builds.
 
-## Test inventory (release 1.8.0)
+## Test inventory (current main)
 
-### JVM / Robolectric — 133 tests / 17 classes
+### JVM / Robolectric — 140 tests / 18 classes
 
 | Test class | Tests | Focus |
 | --- | ---: | --- |
@@ -26,6 +26,7 @@ VaultZero has a large JVM/Robolectric security suite, a set of on-device instrum
 | `data/VaultRepositoryRecoveryRotationTest` | 3 | rotation preserves VMK/records/fingerprint, retires old phrase, backup compatibility, locked-vault guard |
 | `core/DiagnosticsReportTest` | 3 | diagnostics redaction and device/report formatting |
 | `core/HapticsPreferenceTest` | 1 | haptics preference persistence |
+| `core/VaultAlphabetIndexTest` | 7 | A–Z normalization (accents, punctuation, `#`), title ordering, section construction, available-letter sets |
 
 ### On-device instrumentation — 15 tests / 7 classes
 
@@ -48,17 +49,6 @@ Run them:
 
 Robolectric currently runs with `@Config(sdk = [34])` because the Robolectric version does not ship
 an Android 36 runtime; SQLite/crypto/Compose state are exercised on that runtime.
-
-### Instrumented / device — 12 tests
-
-| Test class | Tests | Needs |
-| --- | ---: | --- |
-| `crypto/BiometricKeyBindingTest` | 4 | real device with enrolled biometrics (Keystore behaviour/API 30+) |
-| `OfflineSecurityTest` | 3 | any device/emulator |
-| `data/KdfMigrationDeviceTest` | 2 | isolated TEST prefs |
-| `data/VaultSetupDeviceTest` | 1 | seeds a demo vault (destructive) |
-| `data/VaultSetupOnlyDeviceTest` | 1 | clean test vault (dev/QA utility) |
-| `ExampleInstrumentedTest` | 1 | package check |
 
 **Do not use `connectedDebugAndroidTest` when device state matters:** Gradle uninstalls the app
 after the run, deleting the vault and biometric preference. Install and invoke manually instead:
