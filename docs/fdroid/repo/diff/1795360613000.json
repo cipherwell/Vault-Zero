@@ -1,25 +1,25 @@
 {
   "repo": {
-    "timestamp": 1796000063000
+    "timestamp": 1796164282000
   },
   "packages": {
     "com.cipherwell.vaultzero": {
       "metadata": {
-        "added": 1795995105000,
-        "changelog": "https://github.com/cipherwell/Vault-Zero/blob/main/releases/v1.8.0.md",
-        "lastUpdated": 1795995105000,
+        "added": 1796164282000,
+        "changelog": "https://github.com/cipherwell/Vault-Zero/blob/main/releases/v1.9.0.md",
+        "lastUpdated": 1796164282000,
         "description": {
           "en-US": "VaultZero is an offline, zero-knowledge password manager. The APK has no\nINTERNET permission, no account, no analytics and no crash reporting.\n\nRecords are encrypted with AES-256-GCM (bound to id and type via AAD); the vault\nmaster key is wrapped with Argon2id (128 MiB, t=3) password and recovery-phrase\nenvelopes, with transparent migration from older PBKDF2 vaults. Recovery uses\nBIP-39 12-word kits; backups are encrypted, verified, duplicate-safe files\nwritten through the Android Storage Access Framework.\n\nThis repository is the Cipherwell beta channel. Every build here is signed with\nthe same VaultZero upload key; updates install over the previous version.\n\nEnglish and Spanish (US) UI, MIT licence.\n"
         }
       },
       "versions": {
         "2d671011f01d35e5d37dbd9c863719649a7fe548f4bd478b71166bfc055fe90e": null,
-        "b6db7e685e9741a200878fe5be5e320cf9c073ed20c46aab4df2e24065e41880": {
-          "added": 1795995105000,
+        "a568da346c7fdba1675db98e748678ee1da6cfe0baa8eb3c11d25f1485167134": {
+          "added": 1796164282000,
           "file": {
-            "name": "/VaultZero-1.8.0.apk",
-            "sha256": "b6db7e685e9741a200878fe5be5e320cf9c073ed20c46aab4df2e24065e41880",
-            "size": 2232313
+            "name": "/VaultZero-1.9.0.apk",
+            "sha256": "a568da346c7fdba1675db98e748678ee1da6cfe0baa8eb3c11d25f1485167134",
+            "size": 2212585
           },
           "manifest": {
             "nativecode": [
@@ -28,8 +28,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "1.8.0",
-            "versionCode": 33,
+            "versionName": "1.9.0",
+            "versionCode": 34,
             "usesSdk": {
               "minSdkVersion": 24,
               "targetSdkVersion": 36

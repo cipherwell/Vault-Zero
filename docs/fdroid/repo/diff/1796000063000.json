@@ -1,0 +1,58 @@
+{
+  "repo": {
+    "timestamp": 1796164282000
+  },
+  "packages": {
+    "com.cipherwell.vaultzero": {
+      "metadata": {
+        "added": 1796164282000,
+        "changelog": "https://github.com/cipherwell/Vault-Zero/blob/main/releases/v1.9.0.md",
+        "lastUpdated": 1796164282000
+      },
+      "versions": {
+        "b6db7e685e9741a200878fe5be5e320cf9c073ed20c46aab4df2e24065e41880": null,
+        "a568da346c7fdba1675db98e748678ee1da6cfe0baa8eb3c11d25f1485167134": {
+          "added": 1796164282000,
+          "file": {
+            "name": "/VaultZero-1.9.0.apk",
+            "sha256": "a568da346c7fdba1675db98e748678ee1da6cfe0baa8eb3c11d25f1485167134",
+            "size": 2212585
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "1.9.0",
+            "versionCode": 34,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "6292a1fc630c200e7ec5342248ba7a6ae30a893fd882b2ad4188f699bbb607e7"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.USE_BIOMETRIC"
+              },
+              {
+                "name": "android.permission.VIBRATE"
+              },
+              {
+                "name": "android.permission.USE_FINGERPRINT"
+              },
+              {
+                "name": "com.cipherwell.vaultzero.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
