@@ -3,6 +3,12 @@
 VaultZero is now maintained under the **Cipherwell** identity. Earlier release history was
 intentionally removed during the identity migration.
 
+## [Unreleased]
+
+### Fixed
+- Item detail sheet: Delete and Edit stay pinned below the scrollable fields, so long notes no longer
+  push the actions off-screen.
+
 ## [1.9.0] — 2026-12-01
 
 ### Added
