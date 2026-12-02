@@ -33,7 +33,7 @@ Everything is encrypted on the device with a random 256-bit vault key, wrapped b
 password and a 12-word recovery phrase. Backups are encrypted files written through Android's
 system file picker — there is no account, cloud sync, analytics or remote service.
 
-> **Status:** **v1.9.0** (`versionCode 34`, package `com.cipherwell.vaultzero`). Self-tested and pentested; an
+> **Status:** **v1.9.1** (`versionCode 35`, package `com.cipherwell.vaultzero`). Self-tested and pentested; an
 > independent audit is still recommended before relying on it for high-risk secrets.
 
 ## Table of contents
@@ -117,11 +117,11 @@ Detailed design: [docs/CRYPTO-SPEC.md](docs/CRYPTO-SPEC.md) · controls & eviden
 
 ## Download & install
 
-Latest release: **[GitHub Releases → v1.9.0](https://github.com/cipherwell/Vault-Zero/releases/latest)**
+Latest release: **[GitHub Releases → v1.9.1](https://github.com/cipherwell/Vault-Zero/releases/latest)**
 
 | Artifact | Size | SHA-256 |
 | --- | --- | --- |
-| `VaultZero-v1.9.0.apk` (sideload) | 2,212,585 B | `a568da346c7fdba1675db98e748678ee1da6cfe0baa8eb3c11d25f1485167134` |
+| `VaultZero-v1.9.1.apk` (sideload) | 2,212,585 B | `fa145e81326c16c1cce819d10a97a3ac2189a56360b241bdeaa55fc1c959ec4b` |
 
 Beta tester? Read [docs/BETA.md](docs/BETA.md) first — test data only, and how to verify the APK.
 
