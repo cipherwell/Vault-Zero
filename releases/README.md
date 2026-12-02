@@ -4,20 +4,20 @@ Compiled binaries are distributed through
 [**GitHub Releases**](https://github.com/cipherwell/Vault-Zero/releases). The source tree stays clean
 for F-Droid/IzzyOnDroid; store uploads use the same source and are signed with the production key.
 
-## ⬇️ Latest: `v1.9.0` (A–Z index, editor fixes, lock defaults)
+## ⬇️ Latest: `v1.9.1` (item detail action fix)
 
 | Asset | File | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| **APK (direct)** | [`VaultZero-v1.9.0.apk`](https://github.com/cipherwell/Vault-Zero/releases/download/v1.9.0/VaultZero-v1.9.0.apk) | 2,212,585 B | `a568da346c7fdba1675db98e748678ee1da6cfe0baa8eb3c11d25f1485167134` |
-| **Checksums** | `VaultZero-v1.9.0.apk.sha256` | — | full digest |
-| **Release notes** | [`v1.9.0.md`](v1.9.0.md) | — | A–Z index, editor fixes, lock defaults |
+| **APK (direct)** | [`VaultZero-v1.9.1.apk`](https://github.com/cipherwell/Vault-Zero/releases/download/v1.9.1/VaultZero-v1.9.1.apk) | 2,212,585 B | `fa145e81326c16c1cce819d10a97a3ac2189a56360b241bdeaa55fc1c959ec4b` |
+| **Checksums** | `VaultZero-v1.9.1.apk.sha256` | — | full digest |
+| **Release notes** | [`v1.9.1.md`](v1.9.1.md) | — | Item detail action fix |
 
 **Application ID:** `com.cipherwell.vaultzero`  
 **Signing certificate:** `6292a1fc630c200e7ec5342248ba7a6ae30a893fd882b2ad4188f699bbb607e7`
 
 ```bash
-sha256sum -c VaultZero-v1.9.0.apk.sha256
-apksigner verify --print-certs VaultZero-v1.9.0.apk
+sha256sum -c VaultZero-v1.9.1.apk.sha256
+apksigner verify --print-certs VaultZero-v1.9.1.apk
 ```
 
 ### Upgrading
