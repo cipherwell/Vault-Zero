@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1796164282000,
+    "timestamp": 1796184093000,
     "version": 20002,
     "name": "VaultZero (Cipherwell beta channel)",
     "icon": "repo-icon.png",
@@ -18,18 +18,18 @@
       "categories": [
         "Security"
       ],
-      "changelog": "https://github.com/cipherwell/Vault-Zero/blob/main/releases/v1.9.0.md",
-      "suggestedVersionName": "1.9.0",
-      "suggestedVersionCode": "34",
+      "changelog": "https://github.com/cipherwell/Vault-Zero/blob/main/releases/v1.9.1.md",
+      "suggestedVersionName": "1.9.1",
+      "suggestedVersionCode": "35",
       "description": "VaultZero is an offline, zero-knowledge password manager. The APK has no\nINTERNET permission, no account, no analytics and no crash reporting.\n\nRecords are encrypted with AES-256-GCM (bound to id and type via AAD); the vault\nmaster key is wrapped with Argon2id (128 MiB, t=3) password and recovery-phrase\nenvelopes, with transparent migration from older PBKDF2 vaults. Recovery uses\nBIP-39 12-word kits; backups are encrypted, verified, duplicate-safe files\nwritten through the Android Storage Access Framework.\n\nThis repository is the Cipherwell beta channel. Every build here is signed with\nthe same VaultZero upload key; updates install over the previous version.\n\nEnglish and Spanish (US) UI, MIT licence.\n",
       "issueTracker": "https://github.com/cipherwell/Vault-Zero/issues",
       "license": "MIT",
       "sourceCode": "https://github.com/cipherwell/Vault-Zero",
       "summary": "Offline zero-knowledge password manager",
       "webSite": "https://cipherwell.github.io/Vault-Zero/",
-      "added": 1796164282000,
+      "added": 1796184093000,
       "packageName": "com.cipherwell.vaultzero",
-      "lastUpdated": 1796164282000,
+      "lastUpdated": 1796184093000,
       "localized": {
         "en-US": {
           "name": "VaultZero"
@@ -40,9 +40,9 @@
   "packages": {
     "com.cipherwell.vaultzero": [
       {
-        "added": 1796164282000,
-        "apkName": "VaultZero-1.9.0.apk",
-        "hash": "a568da346c7fdba1675db98e748678ee1da6cfe0baa8eb3c11d25f1485167134",
+        "added": 1796184093000,
+        "apkName": "VaultZero-1.9.1.apk",
+        "hash": "fa145e81326c16c1cce819d10a97a3ac2189a56360b241bdeaa55fc1c959ec4b",
         "hashType": "sha256",
         "minSdkVersion": 24,
         "nativecode": [
@@ -74,8 +74,8 @@
             null
           ]
         ],
-        "versionCode": 34,
-        "versionName": "1.9.0"
+        "versionCode": 35,
+        "versionName": "1.9.1"
       }
     ]
   }
