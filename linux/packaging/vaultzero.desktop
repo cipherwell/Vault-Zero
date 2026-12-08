@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=VaultZero
+GenericName=Password Manager
+Comment=Offline zero-knowledge password manager
+Exec=/opt/vaultzero/bin/VaultZero
+Icon=/usr/share/icons/hicolor/256x256/apps/vaultzero.png
+Terminal=false
+Categories=Utility;Security;
+Keywords=password;vault;secrets;encryption;
+StartupNotify=true
+StartupWMClass=VaultZero

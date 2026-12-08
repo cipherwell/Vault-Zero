@@ -39,7 +39,7 @@ with an unlocked session is outside the protection boundary.
 
 All of the following passed on the Linux JVM test suite:
 
-- **47 tests, 0 failures** across the Linux project:
+- **50 tests, 0 failures** across the Linux project:
   - Argon2id RFC 9106 known-answer vector and KDF spec handling.
   - AES-256-GCM round trip and ciphertext tamper rejection.
   - BIP-39 recovery phrase validation and checksum rejection.
@@ -70,12 +70,10 @@ These are accepted limitations of the initial desktop release, not fixed finding
    captured by a compromised OS, debugger or swap; this is outside the threat model.
 3. **No OS keyring integration or biometrics.** The master password is the only local unlock factor.
 4. **No independent audit.** This is a self-assessment by the implementation team.
-5. **No persistence of desktop preferences.** Theme, auto-lock and clipboard choices reset on launch;
-   security-relevant defaults remain off as intended.
-6. **Backup import requires the password**, not recovery-phrase-only import. A recovery-only backup
-   restore is a future feature.
-7. **No auto-update or signed update channel.** Linux packages must be distributed and verified by
-   the project/repository.
+5. **No auto-update or signed update channel.** Linux packages must be distributed and verified by
+   the project/repository; SHA-256 files are provided but no signing key is configured.
+6. **Preferences are stored locally without encryption.** The settings file contains only theme,
+   auto-lock and clipboard choices, never passwords or vault data.
 
 ## 5. Recommendations
 

@@ -155,7 +155,7 @@ fun SettingsScreen(controller: VaultController, onImport: () -> Unit) {
                     Text("Dark theme")
                     Text("One UI-inspired black/grey palette", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Switch(checked = controller.darkTheme, onCheckedChange = { controller.darkTheme = it })
+                Switch(checked = controller.darkTheme, onCheckedChange = { controller.updateTheme(it) })
             }
         }
         Spacer(Modifier.height(12.dp))
@@ -165,7 +165,7 @@ fun SettingsScreen(controller: VaultController, onImport: () -> Unit) {
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                 listOf(0 to "Off", 5 to "5 min", 15 to "15 min", 30 to "30 min").forEach { (minutes, label) ->
-                    FilterChoice(label, controller.autoLockMinutes == minutes) { controller.autoLockMinutes = minutes }
+                    FilterChoice(label, controller.autoLockMinutes == minutes) { controller.updateAutoLock(minutes) }
                 }
             }
             Spacer(Modifier.height(14.dp))
@@ -173,7 +173,7 @@ fun SettingsScreen(controller: VaultController, onImport: () -> Unit) {
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                 listOf(0 to "Off", 15 to "15 s", 30 to "30 s", 60 to "60 s").forEach { (seconds, label) ->
-                    FilterChoice(label, controller.clipboardSeconds == seconds) { controller.clipboardSeconds = seconds }
+                    FilterChoice(label, controller.clipboardSeconds == seconds) { controller.updateClipboard(seconds) }
                 }
             }
             Spacer(Modifier.height(14.dp))

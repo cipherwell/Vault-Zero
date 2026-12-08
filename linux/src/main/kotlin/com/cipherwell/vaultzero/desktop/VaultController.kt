@@ -37,9 +37,13 @@ class VaultController(
     var query by mutableStateOf("")
     var typeFilter by mutableStateOf<VaultType?>(null)
     var selectedId by mutableStateOf<String?>(null)
-    var darkTheme by mutableStateOf(true)
-    var autoLockMinutes by mutableStateOf(0)
-    var clipboardSeconds by mutableStateOf(30)
+    private val settings = DesktopSettings()
+    var darkTheme by mutableStateOf(settings.darkTheme)
+        private set
+    var autoLockMinutes by mutableStateOf(settings.autoLockMinutes)
+        private set
+    var clipboardSeconds by mutableStateOf(settings.clipboardSeconds)
+        private set
 
     private var clipboardJob: Job? = null
     private var operationJob: Job? = null
@@ -58,6 +62,21 @@ class VaultController(
 
     fun touch() {
         lastInteraction = System.currentTimeMillis()
+    }
+
+    fun updateTheme(enabled: Boolean) {
+        darkTheme = enabled
+        settings.darkTheme = enabled
+    }
+
+    fun updateAutoLock(minutes: Int) {
+        autoLockMinutes = minutes
+        settings.autoLockMinutes = minutes
+    }
+
+    fun updateClipboard(seconds: Int) {
+        clipboardSeconds = seconds
+        settings.clipboardSeconds = seconds
     }
 
     fun checkAutoLock() {
@@ -215,6 +234,17 @@ class VaultController(
             items = imported.items
             screen = VaultScreen.UNLOCKED
             status = "Backup imported"
+            error = null
+        }
+    }
+
+    fun importBackupPhrase(source: Path, phrase: String, newPassword: String) {
+        launchWork {
+            val imported = store.importFromPhrase(source, phrase, newPassword)
+            unlocked = imported
+            items = imported.items
+            screen = VaultScreen.UNLOCKED
+            status = "Backup restored with recovery phrase"
             error = null
         }
     }

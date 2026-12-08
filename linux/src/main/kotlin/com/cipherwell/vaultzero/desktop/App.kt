@@ -52,6 +52,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
@@ -165,16 +166,16 @@ private fun SetupScreen(controller: VaultController, onImport: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(18.dp))
-                    PasswordField("Master password", password) { password = it }
+                    PasswordField("Master password", password, testTag = "setup_password") { password = it }
                     Spacer(Modifier.height(10.dp))
-                    PasswordField("Confirm master password", confirm) { confirm = it }
+                    PasswordField("Confirm master password", confirm, testTag = "setup_confirm") { confirm = it }
                     Spacer(Modifier.height(8.dp))
                     Text("Use at least 10 characters. A longer, unique passphrase is safer.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(20.dp))
                     Button(
                         onClick = { controller.create(password, confirm) },
                         enabled = !controller.busy,
-                        modifier = Modifier.fillMaxWidth().height(48.dp),
+                        modifier = Modifier.fillMaxWidth().height(48.dp).testTag("create_vault"),
                         shape = RoundedCornerShape(16.dp),
                     ) { Text("Create encrypted vault", fontWeight = FontWeight.Bold) }
                     Spacer(Modifier.height(10.dp))
@@ -341,7 +342,7 @@ private fun BrandMark(size: androidx.compose.ui.unit.Dp) {
 }
 
 @Composable
-internal fun PasswordField(label: String, value: String, onChange: (String) -> Unit) {
+internal fun PasswordField(label: String, value: String, testTag: String? = null, onChange: (String) -> Unit) {
     var visible by remember { mutableStateOf(false) }
     OutlinedTextField(
         value = value,
@@ -352,7 +353,7 @@ internal fun PasswordField(label: String, value: String, onChange: (String) -> U
         trailingIcon = {
             TextButton(onClick = { visible = !visible }) { Text(if (visible) "Hide" else "Show") }
         },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().then(if (testTag != null) Modifier.testTag(testTag) else Modifier),
         shape = RoundedCornerShape(14.dp),
     )
 }
@@ -391,18 +392,51 @@ private fun RecoveryKitOverlay(phrase: String, controller: VaultController) {
 @Composable
 private fun ImportBackupDialog(path: File, controller: VaultController, onDismiss: () -> Unit) {
     var password by remember { mutableStateOf("") }
+    var recoveryMode by remember { mutableStateOf(false) }
+    var phrase by remember { mutableStateOf("") }
+    var newPassword by remember { mutableStateOf("") }
+    var confirm by remember { mutableStateOf("") }
+    val canRestore = if (recoveryMode) {
+        phrase.isNotBlank() && newPassword.length >= VaultStore.MIN_PASSWORD_CHARS && newPassword == confirm
+    } else {
+        password.isNotBlank()
+    }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Restore encrypted backup") },
         text = {
             Column {
                 Text(path.name, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(10.dp))
-                PasswordField("Master password for this backup", password) { password = it }
+                Spacer(Modifier.height(8.dp))
+                if (!recoveryMode) {
+                    PasswordField("Master password for this backup", password) { password = it }
+                    TextButton(onClick = { recoveryMode = true }) { Text("Use recovery phrase instead") }
+                } else {
+                    OutlinedTextField(
+                        value = phrase,
+                        onValueChange = { phrase = it },
+                        label = { Text("12-word recovery phrase") },
+                        minLines = 3,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    PasswordField("New master password", newPassword) { newPassword = it }
+                    Spacer(Modifier.height(8.dp))
+                    PasswordField("Confirm new password", confirm) { confirm = it }
+                    TextButton(onClick = { recoveryMode = false }) { Text("Use password instead") }
+                }
             }
         },
         confirmButton = {
-            Button(onClick = { controller.importBackup(path.toPath(), password); onDismiss() }, enabled = password.isNotBlank()) { Text("Restore") }
+            Button(
+                onClick = {
+                    if (recoveryMode) controller.importBackupPhrase(path.toPath(), phrase, newPassword)
+                    else controller.importBackup(path.toPath(), password)
+                    onDismiss()
+                },
+                enabled = canRestore,
+            ) { Text("Restore") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )

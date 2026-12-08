@@ -159,3 +159,22 @@ class VaultRecoveryValidationTest {
         assertThrows(IllegalArgumentException::class.java) { store.unlockPhrase(invalid) }
     }
 }
+
+class VaultRecoveryImportTest {
+
+    @Test
+    fun `backup can be restored with recovery phrase and a new local password`() {
+        val sourceDir = Files.createTempDirectory("vaultzero-recovery-source")
+        val source = VaultStore(sourceDir.resolve("vault.vz"))
+        val created = source.create("correct horse battery staple", listOf(
+            VaultItem("n1", "Recovered note", VaultType.NOTE, payload = com.example.model.NotePayload("hello")),
+        ))
+        val backup = Files.createTempDirectory("vaultzero-recovery-backup").resolve("backup.vz")
+        source.exportTo(backup)
+
+        val target = VaultStore(Files.createTempDirectory("vaultzero-recovery-target").resolve("vault.vz"))
+        val restored = target.importFromPhrase(backup, created.recoveryPhrase, "new correct horse battery staple")
+        assertEquals("Recovered note", restored.items.single().title)
+        assertEquals("Recovered note", target.unlockPassword("new correct horse battery staple").items.single().title)
+    }
+}

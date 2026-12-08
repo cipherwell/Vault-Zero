@@ -62,6 +62,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -91,7 +92,7 @@ fun VaultScreen(controller: VaultController) {
                 Text("Vault", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
                 Text("${controller.items.size} encrypted ${if (controller.items.size == 1) "item" else "items"}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Button(onClick = { chooseType = true }, shape = RoundedCornerShape(14.dp)) {
+            Button(onClick = { chooseType = true }, shape = RoundedCornerShape(14.dp), modifier = Modifier.testTag("add_item")) {
                 Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(17.dp))
                 Spacer(Modifier.width(6.dp))
                 Text("Add item")
@@ -337,7 +338,7 @@ private fun TypeChooser(onSelect: (VaultType) -> Unit, onDismiss: () -> Unit) {
                 Spacer(Modifier.height(12.dp))
                 VaultType.entries.forEach { type ->
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { onSelect(type) }.padding(10.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).testTag("type_${type.name}").clickable { onSelect(type) }.padding(10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         TypeIcon(type)

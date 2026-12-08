@@ -128,6 +128,23 @@ class VaultStore(val vaultFile: Path = defaultVaultFile()) {
         return unlocked
     }
 
+    /** Restores a backup with its recovery phrase and sets a new local master password. */
+    fun importFromPhrase(source: Path, phrase: String, newPassword: String): UnlockedVault {
+        requirePassword(newPassword)
+        val sourceStore = VaultStore(source)
+        val unlocked = sourceStore.unlockPhrase(phrase)
+        val plaintext = encodeItems(unlocked.items)
+        val salt = VaultCrypto.generateSalt()
+        val key = VaultCrypto.deriveKey(newPassword, salt, KdfSpec.CURRENT)
+        val passwordEnvelope = VaultEnvelope(
+            KdfSpec.CURRENT,
+            salt,
+            VaultCrypto.encrypt(plaintext, key, associatedData()),
+        )
+        write(passwordEnvelope, unlocked.recoveryEnvelope)
+        return unlocked.copy(passwordEnvelope = passwordEnvelope, key = key)
+    }
+
     private fun envelopeForPhrase(phrase: String, plaintext: String): VaultEnvelope {
         val salt = VaultCrypto.generateSalt()
         val kdf = KdfSpec.CURRENT
