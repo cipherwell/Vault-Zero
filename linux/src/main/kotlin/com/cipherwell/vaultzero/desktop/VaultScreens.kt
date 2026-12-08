@@ -385,14 +385,14 @@ private fun ItemEditorOverlay(item: VaultItem, onSave: (VaultItem) -> Unit, onDi
                 }
                 Spacer(Modifier.height(12.dp))
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                    OutlinedTextField(title, { title = it; dirty = true }, label = { Text("Title") }, singleLine = true, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp))
+                    OutlinedTextField(title, { title = it; dirty = true }, label = { Text("Title") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("editor_title"), shape = RoundedCornerShape(12.dp))
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(category, { category = it; dirty = true }, label = { Text("Category") }, singleLine = true, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp))
                     Spacer(Modifier.height(10.dp))
                     when (item.type) {
                         VaultType.LOGIN -> {
                             EditorField("Username", login.username) { login = login.copy(username = it) }
-                            EditorField("Password", login.password, sensitive = true) { login = login.copy(password = it) }
+                            EditorField("Password", login.password, sensitive = true, testTag = "editor_password") { login = login.copy(password = it) }
                             EditorField("Website URL", login.url) { login = login.copy(url = it) }
                             EditorField("2FA secret (Base32)", login.totpSecret) { login = login.copy(totpSecret = it) }
                             EditorField("Private notes", login.notes, minLines = 3) { login = login.copy(notes = it) }
@@ -452,7 +452,7 @@ private fun ItemEditorOverlay(item: VaultItem, onSave: (VaultItem) -> Unit, onDi
                             }
                             onSave(item.copy(title = finalTitle, category = category.ifBlank { "Personal" }, payload = payload, updatedAt = System.currentTimeMillis()))
                         },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).testTag("editor_save"),
                     ) { Text("Save") }
                 }
             }
@@ -461,7 +461,7 @@ private fun ItemEditorOverlay(item: VaultItem, onSave: (VaultItem) -> Unit, onDi
 }
 
 @Composable
-private fun EditorField(label: String, value: String, sensitive: Boolean = false, minLines: Int = 1, onChange: (String) -> Unit) {
+private fun EditorField(label: String, value: String, sensitive: Boolean = false, minLines: Int = 1, testTag: String? = null, onChange: (String) -> Unit) {
     var visible by remember { mutableStateOf(false) }
     OutlinedTextField(
         value = value,
@@ -472,7 +472,7 @@ private fun EditorField(label: String, value: String, sensitive: Boolean = false
         maxLines = if (minLines > 1) 6 else 1,
         visualTransformation = if (sensitive && !visible) PasswordVisualTransformation() else VisualTransformation.None,
         trailingIcon = if (sensitive) ({ TextButton(onClick = { visible = !visible }) { Text(if (visible) "Hide" else "Show") } }) else null,
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).then(if (testTag != null) Modifier.testTag(testTag) else Modifier),
         shape = RoundedCornerShape(12.dp),
     )
 }
