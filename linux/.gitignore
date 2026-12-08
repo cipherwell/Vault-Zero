@@ -1,0 +1,9 @@
+build/
+.gradle/
+dist/
+packaging/src/
+packaging/pkg/
+packaging/*.pkg.tar.zst
+packaging/.SRCINFO
+
+packaging/VaultZero-*.tar.gz

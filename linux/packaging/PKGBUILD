@@ -1,0 +1,29 @@
+# Maintainer: Cipherwell <cipherwell@proton.me>
+pkgname=vaultzero-bin
+pkgver=1.9.1
+pkgrel=1
+pkgdesc="Offline zero-knowledge password manager and encrypted vault"
+arch=('x86_64')
+url="https://github.com/cipherwell/Vault-Zero"
+license=('MIT')
+depends=()
+options=('!strip')
+source=(
+  "VaultZero-${pkgver}-linux-x86_64.tar.gz::file://${startdir}/../dist/VaultZero-${pkgver}-linux-x86_64.tar.gz"
+  "vaultzero.desktop::file://${startdir}/vaultzero.desktop"
+  "LICENSE::file://${startdir}/../../LICENSE"
+  "THIRD-PARTY-NOTICES.md::file://${startdir}/../THIRD-PARTY-NOTICES.md"
+)
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+package() {
+  install -d "$pkgdir/opt/vaultzero" "$pkgdir/usr/bin" \
+    "$pkgdir/usr/share/applications" "$pkgdir/usr/share/icons/hicolor/256x256/apps" \
+    "$pkgdir/usr/share/doc/vaultzero"
+  cp -a "$srcdir/VaultZero/." "$pkgdir/opt/vaultzero/"
+  ln -s /opt/vaultzero/bin/VaultZero "$pkgdir/usr/bin/vaultzero"
+  install -Dm644 "$srcdir/vaultzero.desktop" "$pkgdir/usr/share/applications/vaultzero.desktop"
+  install -Dm644 "$srcdir/VaultZero/lib/VaultZero.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/vaultzero.png"
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/doc/vaultzero/LICENSE"
+  install -Dm644 "$srcdir/THIRD-PARTY-NOTICES.md" "$pkgdir/usr/share/doc/vaultzero/THIRD-PARTY-NOTICES.md"
+}
