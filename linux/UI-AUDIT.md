@@ -33,10 +33,22 @@ The Compose acceptance test performs:
 6. Assert the empty vault shell appears.
 7. Open Add item and assert the type chooser.
 8. Select Login and assert the editor opens.
+9. Enter and save a login, then assert it renders in the vault.
+10. Open Generator and Settings and assert both screens.
+11. Lock, unlock with the master password, and assert the saved login survives.
 
 The packaged portable app was also launched under the live KDE Wayland session and the setup
-screen rendered correctly. OS-level pointer injection could not be used for a second full manual
-pass because the app is a native Wayland client; the Compose test covers the interaction path.
+screen rendered correctly. The app runs as an XWayland client. Automated physical pointer/keyboard
+injection through KDE was not reliable against the AWT focus proxy in this session, so the
+interactive physical pass stopped at the setup screen. The Compose acceptance test above is the
+repeatable interaction evidence; a manual KDE pass should still be performed before calling the UI
+audit complete.
+
+## Rendered screenshots
+
+The acceptance test captures the actual rendered UI to `build/ui-audit/`:
+`01-setup`, `02-recovery-kit`, `03-empty-vault`, `04-type-chooser`, `05-editor`,
+`06-generator`, `07-settings` and `08-locked`.
 
 ## Audit findings and changes
 
@@ -51,6 +63,11 @@ pass because the app is a native Wayland client; the Compose test covers the int
   actions remain visible when a record is long.
 - The minimum window size is enforced at 920×640; the vault list/detail split remains usable at
   that size.
+- The “Saved …” status pill survived locking and appeared over the unlock screen. **Fixed** by
+  clearing transient status on lock.
+- **Known issue:** the editor and type-chooser modals are rendered inside the content pane, so the
+  sidebar remains visible and clickable behind the scrim. This does not expose data, but it weakens
+  modal focus. Moving these overlays to a window-level dialog is the next UI follow-up.
 
 ## Known accessibility/UI limitations
 

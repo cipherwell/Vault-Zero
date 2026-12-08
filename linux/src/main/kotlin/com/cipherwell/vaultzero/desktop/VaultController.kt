@@ -159,6 +159,8 @@ class VaultController(
         query = ""
         typeFilter = null
         recoveryPhrase = null
+        route = AppRoute.VAULT
+        status = null
         screen = VaultScreen.LOCKED
         clipboardJob?.cancel()
         clearClipboard(lastClipboardValue)

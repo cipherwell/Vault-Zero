@@ -213,12 +213,12 @@ private fun UnlockScreen(controller: VaultController, onImport: () -> Unit) {
                     if (!recoveryMode) {
                         Text("Unlock", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                         Spacer(Modifier.height(16.dp))
-                        PasswordField("Master password", password) { password = it }
+                        PasswordField("Master password", password, testTag = "unlock_password") { password = it }
                         Spacer(Modifier.height(16.dp))
                         Button(
                             onClick = { controller.unlock(password) },
+                            modifier = Modifier.fillMaxWidth().height(48.dp).testTag("unlock_vault"),
                             enabled = !controller.busy,
-                            modifier = Modifier.fillMaxWidth().height(48.dp),
                             shape = RoundedCornerShape(16.dp),
                         ) { Text("Unlock vault", fontWeight = FontWeight.Bold) }
                         Spacer(Modifier.height(8.dp))
@@ -306,7 +306,7 @@ private fun Sidebar(controller: VaultController) {
         Spacer(Modifier.height(10.dp))
         OutlinedButton(
             onClick = { controller.lock() },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("lock_vault"),
             shape = RoundedCornerShape(14.dp),
         ) {
             Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -321,6 +321,7 @@ private fun SidebarItem(label: String, icon: androidx.compose.ui.graphics.vector
     Row(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
             .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f) else Color.Transparent)
+            .testTag("nav_${label.lowercase()}")
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
