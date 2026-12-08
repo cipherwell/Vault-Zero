@@ -42,6 +42,8 @@ class VaultController(
     var clipboardSeconds by mutableStateOf(30)
 
     private var clipboardJob: Job? = null
+    private var operationJob: Job? = null
+    private var operationToken = 0
     private var lastClipboardValue: String? = null
     private var lastInteraction = System.currentTimeMillis()
 
@@ -127,11 +129,17 @@ class VaultController(
     }
 
     fun lock() {
+        // Invalidate any in-flight create/unlock/save/import. A blocking KDF cannot be
+        // interrupted, but its result must never re-open the vault after a lock.
+        operationToken++
+        operationJob?.cancel()
+        busy = false
         unlocked = null
         items = emptyList()
         selectedId = null
         query = ""
         typeFilter = null
+        recoveryPhrase = null
         screen = VaultScreen.LOCKED
         clipboardJob?.cancel()
         clearClipboard(lastClipboardValue)
@@ -239,11 +247,25 @@ class VaultController(
     }
 
     private fun launchWork(block: suspend () -> Unit) {
+        if (busy) return
         error = null
         busy = true
-        scope.launch {
+        val token = ++operationToken
+        operationJob = scope.launch {
             val result = runCatching { withContext(Dispatchers.Default) { block() } }
             withContext(Dispatchers.Main) {
+                if (token != operationToken) {
+                    // The vault was locked while this work was running. Discard the
+                    // result and enforce the locked state even if the worker updated
+                    // intermediate Compose state.
+                    busy = false
+                    unlocked = null
+                    items = emptyList()
+                    selectedId = null
+                    recoveryPhrase = null
+                    screen = VaultScreen.LOCKED
+                    return@withContext
+                }
                 busy = false
                 result.exceptionOrNull()?.let {
                     error = it.message ?: "Operation failed"

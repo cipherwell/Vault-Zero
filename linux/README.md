@@ -57,6 +57,11 @@ tar -xzf dist/VaultZero-1.9.1-linux-x86_64.tar.gz
 - Backup export copies the encrypted vault file; restore requires the source password.
 - Clipboard auto-clear only clears text that VaultZero placed there.
 
+## Security
+
+The Linux implementation has a self-directed [security audit and pentest](SECURITY-AUDIT.md).
+The portable archive is accompanied by a SHA-256 checksum. This is not an independent audit.
+
 ## Tests
 
 ```bash

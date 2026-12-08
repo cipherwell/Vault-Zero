@@ -44,6 +44,9 @@ class VaultStore(val vaultFile: Path = defaultVaultFile()) {
         private const val FORMAT = "vaultzero-linux"
         private const val VERSION = 1
         private const val AAD = "VaultZero-Linux/v1"
+        const val MIN_PASSWORD_CHARS = 10
+        const val MAX_PASSWORD_CHARS = 1024
+        private const val SALT_BYTES = 16
 
         fun defaultVaultFile(): Path {
             val dataHome = System.getenv("XDG_DATA_HOME")?.takeIf { it.isNotBlank() }
@@ -58,8 +61,7 @@ class VaultStore(val vaultFile: Path = defaultVaultFile()) {
 
     /** Creates a new encrypted vault and returns the one-time recovery phrase. */
     fun create(password: String, items: List<VaultItem> = emptyList()): CreatedVault {
-        require(password.isNotBlank()) { "Master password cannot be blank" }
-        require(password.length >= 10) { "Master password must be at least 10 characters" }
+        requirePassword(password)
         val phrase = Bip39Recovery.generateMnemonic(java.security.SecureRandom()).joinToString(" ")
         val plaintext = encodeItems(items)
         val salt = VaultCrypto.generateSalt()
@@ -73,6 +75,7 @@ class VaultStore(val vaultFile: Path = defaultVaultFile()) {
 
     /** Unlocks with the master password. Throws on a wrong password or tampered file. */
     fun unlockPassword(password: String): UnlockedVault {
+        requirePassword(password)
         val (passwordEnvelope, recoveryEnvelope) = readEnvelopes()
         val key = VaultCrypto.deriveKey(password, passwordEnvelope.salt, passwordEnvelope.kdf)
         val plaintext = decrypt(passwordEnvelope, key)
@@ -81,6 +84,7 @@ class VaultStore(val vaultFile: Path = defaultVaultFile()) {
 
     /** Unlocks with the 12-word recovery phrase. */
     fun unlockPhrase(phrase: String): UnlockedVault {
+        require(phrase.length <= 1024) { "Recovery phrase is too long" }
         val normalized = VaultCrypto.normalizeRecoveryPhrase(phrase)
         require(VaultCrypto.validateRecoveryPhrase(normalized)) { "Invalid recovery phrase" }
         val (passwordEnvelope, recoveryEnvelope) = readEnvelopes()
@@ -91,7 +95,7 @@ class VaultStore(val vaultFile: Path = defaultVaultFile()) {
 
     /** Re-wraps the password envelope after a successful recovery, retaining the recovery phrase. */
     fun rewritePassword(unlocked: UnlockedVault, newPassword: String): UnlockedVault {
-        require(newPassword.length >= 10) { "Master password must be at least 10 characters" }
+        requirePassword(newPassword)
         val plaintext = encodeItems(unlocked.items)
         val salt = VaultCrypto.generateSalt()
         val kdf = KdfSpec.CURRENT
@@ -124,13 +128,6 @@ class VaultStore(val vaultFile: Path = defaultVaultFile()) {
         return unlocked
     }
 
-    private fun envelopeForPassword(password: String, plaintext: String): VaultEnvelope {
-        val salt = VaultCrypto.generateSalt()
-        val kdf = KdfSpec.CURRENT
-        val key = VaultCrypto.deriveKey(password, salt, kdf)
-        return VaultEnvelope(kdf, salt, VaultCrypto.encrypt(plaintext, key, associatedData()))
-    }
-
     private fun envelopeForPhrase(phrase: String, plaintext: String): VaultEnvelope {
         val salt = VaultCrypto.generateSalt()
         val kdf = KdfSpec.CURRENT
@@ -145,23 +142,37 @@ class VaultStore(val vaultFile: Path = defaultVaultFile()) {
     }
 
     private fun write(passwordEnvelope: VaultEnvelope, recoveryEnvelope: VaultEnvelope) {
-        Files.createDirectories(vaultFile.toAbsolutePath().parent)
+        val directory = vaultFile.toAbsolutePath().parent
+        secureDirectory(directory)
         val json = JSONObject().apply {
             put("format", FORMAT)
             put("version", VERSION)
             put("password", envelopeJson(passwordEnvelope))
             put("recovery", envelopeJson(recoveryEnvelope))
         }
-        val temp = Files.createTempFile(vaultFile.toAbsolutePath().parent, "vault-", ".tmp")
-        Files.writeString(temp, json.toString(), StandardCharsets.UTF_8)
-        restrict(temp)
-        Files.move(temp, vaultFile, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
-        restrict(vaultFile)
+        val temp = Files.createTempFile(directory, "vault-", ".tmp")
+        try {
+            restrict(temp)
+            Files.writeString(temp, json.toString(), StandardCharsets.UTF_8)
+            java.nio.channels.FileChannel.open(temp, java.nio.file.StandardOpenOption.WRITE).use { it.force(true) }
+            try {
+                Files.move(temp, vaultFile, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
+            } catch (_: java.nio.file.AtomicMoveNotSupportedException) {
+                Files.move(temp, vaultFile, StandardCopyOption.REPLACE_EXISTING)
+            }
+            restrict(vaultFile)
+        } finally {
+            Files.deleteIfExists(temp)
+        }
     }
 
     private fun readEnvelopes(): Pair<VaultEnvelope, VaultEnvelope> {
         if (!exists) throw VaultUnlockException("Vault file does not exist")
-        val json = JSONObject(Files.readString(vaultFile, StandardCharsets.UTF_8))
+        val json = try {
+            JSONObject(Files.readString(vaultFile, StandardCharsets.UTF_8))
+        } catch (e: Exception) {
+            throw VaultUnlockException("Vault file is malformed", e)
+        }
         if (json.optString("format") != FORMAT || json.optInt("version") != VERSION) {
             throw VaultUnlockException("Unsupported vault format or version")
         }
@@ -178,8 +189,16 @@ class VaultStore(val vaultFile: Path = defaultVaultFile()) {
     private fun envelopeFromJson(json: JSONObject): VaultEnvelope {
         val kdf = KdfSpec.decode(json.optString("kdf"))
             ?: throw VaultUnlockException("Missing or unsupported KDF parameters")
-        if (!kdf.isSupported()) throw VaultUnlockException("Unsupported KDF parameters")
-        val salt = Base64.getDecoder().decode(json.optString("salt"))
+        // The Linux format has only ever written the current Argon2id profile. Rejecting
+        // arbitrary but syntactically valid KDF parameters prevents a crafted file from
+        // turning unlock into an expensive memory/CPU denial of service.
+        if (kdf != KdfSpec.CURRENT) throw VaultUnlockException("Unsupported KDF parameters")
+        val salt = try {
+            Base64.getDecoder().decode(json.optString("salt"))
+        } catch (e: Exception) {
+            throw VaultUnlockException("Malformed KDF salt", e)
+        }
+        if (salt.size != SALT_BYTES) throw VaultUnlockException("Invalid KDF salt length")
         val cipherText = json.optString("cipherText")
         if (cipherText.isBlank()) throw VaultUnlockException("Missing encrypted vault payload")
         return VaultEnvelope(kdf, salt, cipherText)
@@ -226,6 +245,23 @@ class VaultStore(val vaultFile: Path = defaultVaultFile()) {
                     payload = VaultItem.parsePayload(type, json.optJSONObject("payload")?.toString() ?: "{}"),
                 ))
             }
+        }
+    }
+
+    private fun requirePassword(password: String) {
+        require(password.length in MIN_PASSWORD_CHARS..MAX_PASSWORD_CHARS) {
+            "Master password must be between $MIN_PASSWORD_CHARS and $MAX_PASSWORD_CHARS characters"
+        }
+    }
+
+    private fun secureDirectory(path: Path) {
+        Files.createDirectories(path)
+        runCatching {
+            Files.setPosixFilePermissions(path, setOf(
+                PosixFilePermission.OWNER_READ,
+                PosixFilePermission.OWNER_WRITE,
+                PosixFilePermission.OWNER_EXECUTE,
+            ))
         }
     }
 

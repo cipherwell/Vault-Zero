@@ -83,3 +83,79 @@ class VaultStoreTest {
         assertEquals("Example", restored.items.single().title)
     }
 }
+
+class VaultStoreHardeningTest {
+
+    private fun store(): Pair<VaultStore, java.nio.file.Path> {
+        val dir = Files.createTempDirectory("vaultzero-hardening")
+        return VaultStore(dir.resolve("vault.vz")) to dir
+    }
+
+    @Test
+    fun `crafted high-cost KDF parameters are rejected before derivation`() {
+        val (store, _) = store()
+        store.create("correct horse battery staple")
+        val json = org.json.JSONObject(Files.readString(store.vaultFile))
+        json.getJSONObject("password").put("kdf", "argon2id:131072:10:4")
+        Files.writeString(store.vaultFile, json.toString())
+
+        val started = System.nanoTime()
+        assertThrows(VaultUnlockException::class.java) {
+            store.unlockPassword("correct horse battery staple")
+        }
+        val elapsedMs = (System.nanoTime() - started) / 1_000_000
+        assertTrue("KDF rejection took too long: ${elapsedMs}ms", elapsedMs < 2_000)
+    }
+
+    @Test
+    fun `invalid salt length is rejected`() {
+        val (store, _) = store()
+        store.create("correct horse battery staple")
+        val json = org.json.JSONObject(Files.readString(store.vaultFile))
+        json.getJSONObject("password").put("salt", "AAAA")
+        Files.writeString(store.vaultFile, json.toString())
+        assertThrows(VaultUnlockException::class.java) {
+            store.unlockPassword("correct horse battery staple")
+        }
+    }
+
+    @Test
+    fun `oversized passwords are rejected`() {
+        val (store, _) = store()
+        assertThrows(IllegalArgumentException::class.java) {
+            store.create("x".repeat(VaultStore.MAX_PASSWORD_CHARS + 1))
+        }
+    }
+
+    @Test
+    fun `vault file and directory are owner-only`() {
+        if (!System.getProperty("os.name").lowercase().contains("linux")) return
+        val (store, dir) = store()
+        store.create("correct horse battery staple")
+        val filePerms = Files.getPosixFilePermissions(store.vaultFile)
+        val dirPerms = Files.getPosixFilePermissions(dir)
+        assertEquals(setOf(java.nio.file.attribute.PosixFilePermission.OWNER_READ, java.nio.file.attribute.PosixFilePermission.OWNER_WRITE), filePerms)
+        assertEquals(setOf(java.nio.file.attribute.PosixFilePermission.OWNER_READ, java.nio.file.attribute.PosixFilePermission.OWNER_WRITE, java.nio.file.attribute.PosixFilePermission.OWNER_EXECUTE), dirPerms)
+    }
+
+    @Test
+    fun `malformed JSON is rejected cleanly`() {
+        val (store, _) = store()
+        Files.createDirectories(store.vaultFile.parent)
+        Files.writeString(store.vaultFile, "{not-json")
+        assertThrows(VaultUnlockException::class.java) {
+            store.unlockPassword("correct horse battery staple")
+        }
+    }
+}
+
+class VaultRecoveryValidationTest {
+
+    @Test
+    fun `invalid recovery checksum is rejected before KDF`() {
+        val store = VaultStore(Files.createTempDirectory("vaultzero-recovery").resolve("vault.vz"))
+        store.create("correct horse battery staple")
+        val invalid = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon"
+        assertThrows(IllegalArgumentException::class.java) { store.unlockPhrase(invalid) }
+    }
+}

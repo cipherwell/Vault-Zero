@@ -35,10 +35,13 @@ class CryptoSmokeTest {
 
     @Test
     fun `bip39 phrase validates and rejects a changed word`() {
-        val phrase = Bip39Recovery.generateMnemonic(java.security.SecureRandom()).joinToString(" ")
+        val phrase = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
         assertTrue(VaultCrypto.validateRecoveryPhrase(phrase))
-        val changed = phrase.split(" ").toMutableList().also { it[0] = if (it[0] == "abandon") "ability" else "abandon" }.joinToString(" ")
+        val changed = phrase.replaceLast("about", "abandon")
         assertNotEquals(phrase, changed)
         assertFalse(VaultCrypto.validateRecoveryPhrase(changed))
     }
+
+    private fun String.replaceLast(old: String, new: String): String =
+        substringBeforeLast(old) + new + substringAfterLast(old)
 }

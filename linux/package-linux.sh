@@ -46,5 +46,6 @@ else
     echo "dpkg-deb not available; skipping .deb (portable tar.gz will still be built)"
 fi
 tar -C "$APP/.." -czf "$OUT/VaultZero-${VERSION}-linux-x86_64.tar.gz" VaultZero
+(cd "$OUT" && sha256sum "VaultZero-${VERSION}-linux-x86_64.tar.gz" > "VaultZero-${VERSION}-linux-x86_64.tar.gz.sha256")
 echo "Built:"
 ls -lh "$OUT"
