@@ -128,6 +128,20 @@ when configured:
   **Actions → Run workflow**. The workflow verifies the production certificate and refuses to run
   without the secrets; it never uses the debug keystore.
 
+### Platform assets live in the same release
+
+VaultZero has one release per product version. Android and Linux are supported platforms of the
+same version, not separate releases:
+
+- Keep the APK/AAB and the Linux tar/deb/Arch artifacts on the **same** `v<version>` GitHub release.
+- Do not create `v<version>-linux` or other platform-suffixed releases.
+- Do not mark a platform-specific release as **Latest**; GitHub Latest must remain the combined
+  VaultZero version.
+- Update the release notes with a platform section rather than replacing the Android notes.
+
+The Linux packages are built by `linux/package-linux.sh` and `linux/package-arch.sh`; upload them
+alongside the Android assets with `gh release upload v<version> ...`.
+
 ### Google Play — intentionally not used
 VaultZero does not ship through Google Play. It is a privacy-first, offline app with no Play
 Services dependency and no Google-held signing key; the Play listing pack in `store/` is archived.

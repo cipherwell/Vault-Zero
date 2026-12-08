@@ -55,7 +55,9 @@ Arch/CachyOS package:
 sudo pacman -U dist/vaultzero-bin-1.9.1-1-x86_64.pkg.tar.zst
 ```
 
-Every artifact has a matching `.sha256` file.
+Every artifact has a matching `.sha256` file. These platform artifacts are published on the
+**same `v<version>` GitHub release as the Android APK**; do not create a separate Linux-only
+release or mark it as Latest.
 
 ## Data and security
 
