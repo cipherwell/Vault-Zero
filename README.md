@@ -125,6 +125,12 @@ Latest release: **[GitHub Releases → v1.9.1](https://github.com/cipherwell/Vau
 
 Beta tester? Read [docs/BETA.md](docs/BETA.md) first — test data only, and how to verify the APK.
 
+### Linux desktop
+
+A native Linux desktop build lives in [`linux/`](linux/README.md): Compose Desktop, the same
+Argon2id/AES-256-GCM/BIP-39 primitives, and a portable app image with bundled runtime. Build it with
+`cd linux && ./package-linux.sh`.
+
 Prefer store-like updates without Google? Add the self-hosted F-Droid repository
 `https://cipherwell.github.io/Vault-Zero/fdroid/repo` in F-Droid/Neo Store/Droid-ify (fingerprint
 `BC:CC:45:55:…:F9:49`, details in [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md)).
