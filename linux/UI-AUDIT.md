@@ -44,6 +44,12 @@ interactive physical pass stopped at the setup screen. The Compose acceptance te
 repeatable interaction evidence; a manual KDE pass should still be performed before calling the UI
 audit complete.
 
+## Rendered screenshots
+
+The acceptance test captures the actual rendered UI to `build/ui-audit/`:
+`01-setup`, `02-recovery-kit`, `03-empty-vault`, `04-type-chooser`, `05-editor`,
+`06-generator`, `07-settings` and `08-locked`.
+
 ## Audit findings and changes
 
 - Root `Text` inherited the default black content color outside cards, making the app title
@@ -57,6 +63,11 @@ audit complete.
   actions remain visible when a record is long.
 - The minimum window size is enforced at 920×640; the vault list/detail split remains usable at
   that size.
+- The “Saved …” status pill survived locking and appeared over the unlock screen. **Fixed** by
+  clearing transient status on lock.
+- **Known issue:** the editor and type-chooser modals are rendered inside the content pane, so the
+  sidebar remains visible and clickable behind the scrim. This does not expose data, but it weakens
+  modal focus. Moving these overlays to a window-level dialog is the next UI follow-up.
 
 ## Known accessibility/UI limitations
 
