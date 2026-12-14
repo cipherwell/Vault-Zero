@@ -29,7 +29,7 @@ jobs:
       - name: Build Linux packages
         run: ./package-linux.sh
       - name: Upload portable app
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vaultzero-linux
           path: linux/dist/
